@@ -12,7 +12,7 @@
   </div>
 
   <div class="row">
-    <div class="card kpi hl"><div class="kpi-label">Faturamento</div><div class="kpi-val num">R$ 84.320</div><div class="kpi-foot"><span style="color:#8FD3A8;font-weight:700">+8%</span> sobre o último evento</div></div>
+    <div class="card kpi hl"><div class="kpi-label">Faturamento</div><div class="kpi-val num">R$ 84.320</div><div class="kpi-foot"><span class="up">+8%</span> sobre o último evento</div></div>
     <div class="card kpi"><div class="kpi-label">Público</div><div class="kpi-val num">6.200</div><div class="kpi-foot">pessoas no evento</div></div>
     <div class="card kpi"><div class="kpi-label">Ticket médio</div><div class="kpi-val num">R$ 17,39</div><div class="kpi-foot">4.850 vendas</div></div>
     <div class="card kpi"><div class="kpi-label">Gasto por pessoa</div><div class="kpi-val num">R$ 13,60</div><div class="kpi-foot"><span class="up">+R$ 0,90</span> sobre o último</div></div>
@@ -21,16 +21,16 @@
   <div class="row">
     <div class="card" style="flex:2">
       <div class="card-title">Vendas por hora <span class="chip warn">Pico às 22h · R$ 16.900</span></div>
-      <svg width="800" height="210" viewBox="0 -12 800 212" style="display:block">
-        <g font-family="DM Sans, Arial" font-size="13" font-weight="700" fill="#5E6573" text-anchor="middle">
-          <rect x="22" y="154" width="56" height="46" rx="7" fill="#E2DBCB"/><text x="50" y="146">4,1 mil</text>
-          <rect x="122" y="112" width="56" height="88" rx="7" fill="#E2DBCB"/><text x="150" y="104">7,8 mil</text>
-          <rect x="222" y="74" width="56" height="126" rx="7" fill="#E2DBCB"/><text x="250" y="66">11,2 mil</text>
-          <rect x="322" y="36" width="56" height="164" rx="7" fill="#E2DBCB"/><text x="350" y="28">14,6 mil</text>
-          <rect x="422" y="10" width="56" height="190" rx="7" fill="#F2A23A"/><text x="450" y="5" fill="#94530A">16,9 mil</text>
-          <rect x="522" y="49" width="56" height="151" rx="7" fill="#E2DBCB"/><text x="550" y="41">13,4 mil</text>
-          <rect x="622" y="90" width="56" height="110" rx="7" fill="#E2DBCB"/><text x="650" y="82">9,8 mil</text>
-          <rect x="722" y="127" width="56" height="73" rx="7" fill="#E2DBCB"/><text x="750" y="119">6,5 mil</text>
+      <svg class="grafico" width="800" height="210" viewBox="0 -12 800 212" style="display:block"><defs><linearGradient id="pico" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c27a"/><stop offset=".45" stop-color="#9a7bf5"/><stop offset="1" stop-color="#5b43c4"/></linearGradient></defs>
+        <g text-anchor="middle">
+          <rect x="22" y="154" width="56" height="46" rx="7"/><text x="50" y="146">4,1 mil</text>
+          <rect x="122" y="112" width="56" height="88" rx="7"/><text x="150" y="104">7,8 mil</text>
+          <rect x="222" y="74" width="56" height="126" rx="7"/><text x="250" y="66">11,2 mil</text>
+          <rect x="322" y="36" width="56" height="164" rx="7"/><text x="350" y="28">14,6 mil</text>
+          <rect x="422" y="10" width="56" height="190" rx="7" class="pico"/><text x="450" y="5" class="pico">16,9 mil</text>
+          <rect x="522" y="49" width="56" height="151" rx="7"/><text x="550" y="41">13,4 mil</text>
+          <rect x="622" y="90" width="56" height="110" rx="7"/><text x="650" y="82">9,8 mil</text>
+          <rect x="722" y="127" width="56" height="73" rx="7"/><text x="750" y="119">6,5 mil</text>
         </g>
       </svg>
       <div style="display:flex;width:800px;margin-top:8px" class="muted"><span style="width:100px;text-align:center">18h</span><span style="width:100px;text-align:center">19h</span><span style="width:100px;text-align:center">20h</span><span style="width:100px;text-align:center">21h</span><span style="width:100px;text-align:center">22h</span><span style="width:100px;text-align:center">23h</span><span style="width:100px;text-align:center">0h</span><span style="width:100px;text-align:center">1h</span></div>
