@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#121212"><title>Tauil System · demonstração</title><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="inicio.css"></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#121212"><title>Tauil System · demonstração</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('creme')!==-1||localStorage.getItem('tauil-fundo')==='creme')document.documentElement.dataset.fundo='creme'}catch(e){}</script><link rel="stylesheet" href="inicio.css"></head>
 <body class="site">
 
 <header class="topo-site">
@@ -8,7 +8,7 @@
     <nav class="topo-links" aria-label="Telas">
       <a href="painel.html">Painel</a><a href="retirada.html">Retirada</a><a href="parceiros.html">Parceiros</a><a href="fechamento.html">Fechamento</a>
     </nav>
-    <div class="topo-acoes"><a class="btn sm" href="celular-retirada.html">Celular</a><a class="btn sm primary" href="painel.html">Abrir o painel</a></div>
+    <div class="topo-acoes"><span data-fundo-troca></span><a class="btn sm" href="celular-retirada.html">Celular</a><a class="btn sm primary" href="painel.html">Abrir o painel</a></div>
   </div>
 </header>
 
@@ -22,7 +22,7 @@
         <p class="hero-apoio">Maquininha, retirada da produção, parceiros e equipe no mesmo lugar. O relatório fica pronto quando o evento acaba.</p>
         <div class="acoes"><a class="btn lg primary" href="painel.html">Ver no computador</a><a class="btn lg" href="celular-retirada.html">Ver no celular <i data-i="direita"></i></a></div>
       </div>
-      <a class="palco" href="painel.html" aria-label="Abrir o painel do evento"><img src="img/painel.webp" width="2400" height="1500" alt="Painel do evento com faturamento, vendas por hora, pontos de venda e retirada da produção"></a>
+      <a class="palco" href="painel.html" aria-label="Abrir o painel do evento"><img class="so-preto" src="img/painel.webp" width="2400" height="1500" alt="Painel do evento com faturamento, vendas por hora, pontos de venda e retirada da produção"><img class="so-creme" src="img/painel-creme.webp" width="2400" height="1500" alt="Painel do evento com faturamento, vendas por hora, pontos de venda e retirada da produção"></a>
     </div>
   </section>
 
@@ -90,7 +90,7 @@
         </ul>
         <a class="btn" href="parceiros.html">Ver parceiros <i data-i="direita"></i></a>
       </div>
-      <a href="parceiros.html" aria-label="Abrir a tela de parceiros"><img class="tela" src="img/parceiros.webp" width="2400" height="1500" alt="Tela de parceiros com o que cada ponto vendeu, a comissão e o repasse" loading="lazy"></a>
+      <a href="parceiros.html" aria-label="Abrir a tela de parceiros"><img class="so-preto tela" src="img/parceiros.webp" width="2400" height="1500" alt="Tela de parceiros com o que cada ponto vendeu, a comissão e o repasse" loading="lazy"><img class="so-creme tela" src="img/parceiros-creme.webp" width="2400" height="1500" alt="Tela de parceiros com o que cada ponto vendeu, a comissão e o repasse" loading="lazy"></a>
     </div>
   </section>
 
@@ -101,17 +101,17 @@
     </div>
     <div class="trio">
       <div>
-        <a class="midia pc" href="fechamento.html" aria-label="Abrir o fechamento"><img src="img/fechamento.webp" alt="Fechamento do bar com as maquininhas conferidas" loading="lazy"></a>
+        <a class="midia pc" href="fechamento.html" aria-label="Abrir o fechamento"><img class="so-preto" src="img/fechamento.webp" alt="Fechamento do bar com as maquininhas conferidas" loading="lazy"><img class="so-creme" src="img/fechamento-creme.webp" alt="Fechamento do bar com as maquininhas conferidas" loading="lazy"></a>
         <h3>Fechamento conferido</h3>
         <p>Cada maquininha comparada com o que deveria ter entrado, com a diferença explicada.</p>
       </div>
       <div>
-        <a class="midia cel" href="celular-retirada.html" aria-label="Abrir a retirada no celular"><img src="img/celular-retirada.webp" alt="Tela de retirada da produção no celular" loading="lazy"></a>
+        <a class="midia cel" href="celular-retirada.html" aria-label="Abrir a retirada no celular"><img class="so-preto" src="img/celular-retirada.webp" alt="Tela de retirada da produção no celular" loading="lazy"><img class="so-creme" src="img/celular-retirada-creme.webp" alt="Tela de retirada da produção no celular" loading="lazy"></a>
         <h3>Retirada no balcão</h3>
         <p>A tela de quem está no bar: registra, filtra e acompanha o limite.</p>
       </div>
       <div>
-        <a class="midia cel" href="celular-app.html" aria-label="Abrir o app do evento"><img src="img/celular-app.webp" alt="App do evento com o faturamento ao vivo" loading="lazy"></a>
+        <a class="midia cel" href="celular-app.html" aria-label="Abrir o app do evento"><img class="so-preto" src="img/celular-app.webp" alt="App do evento com o faturamento ao vivo" loading="lazy"><img class="so-creme" src="img/celular-app-creme.webp" alt="App do evento com o faturamento ao vivo" loading="lazy"></a>
         <h3>O evento no bolso</h3>
         <p>Faturamento ao vivo e um resumo pronto para mandar no WhatsApp.</p>
       </div>

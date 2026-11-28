@@ -66,7 +66,7 @@ if (topo) {
   topo.innerHTML =
     '<div class="event-pick" data-acao="breve">' + icone('eventos') + 'Evento de exemplo · Sáb, 22/11' + icone('seta') + '</div>' +
     '<span class="chip live">AO VIVO</span>' +
-    '<div class="top-right"><span class="chip demo">DADOS DE EXEMPLO</span><span class="muted" data-acao="aviso" data-msg="Nenhum aviso novo.">' + icone('sino') + '</span><div class="avatar">T</div></div>';
+    '<div class="top-right"><span data-fundo-troca></span><span class="chip demo">DADOS DE EXEMPLO</span><span class="muted" data-acao="aviso" data-msg="Nenhum aviso novo.">' + icone('sino') + '</span><div class="avatar">T</div></div>';
 }
 
 // Aviso rápido no rodapé da tela.
@@ -110,3 +110,32 @@ function enviarLink(botao, comAviso) {
   if (cont) cont.textContent = '2 de 2';
   if (comAviso) avisar('Extrato enviado por link ao parceiro.');
 }
+
+// Fundo preto ou creme: a escolha fica guardada no navegador de quem está usando.
+function botaoFundo() {
+  return '<div class="fundo-troca" role="group" aria-label="Cor do fundo">' +
+    '<button type="button" data-fundo-op="preto"><span class="amostra preto"></span><span class="rotulo-fundo">Preto</span></button>' +
+    '<button type="button" data-fundo-op="creme"><span class="amostra creme"></span><span class="rotulo-fundo">Creme</span></button></div>';
+}
+function marcarFundo() {
+  const creme = document.documentElement.dataset.fundo === 'creme';
+  document.querySelectorAll('[data-fundo-op]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.fundoOp === 'creme') === creme)));
+  const cor = document.querySelector('meta[name="theme-color"]');
+  if (cor) cor.content = creme ? '#f4efe5' : '#121212';
+}
+document.querySelectorAll('[data-fundo-troca]').forEach(el => { el.outerHTML = botaoFundo(); });
+marcarFundo();
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fundo-op]');
+  if (!b) return;
+  if (b.dataset.fundoOp === 'creme') document.documentElement.dataset.fundo = 'creme';
+  else delete document.documentElement.dataset.fundo;
+  try { localStorage.setItem('tauil-fundo', b.dataset.fundoOp); } catch (err) { /* sem armazenamento: vale só nesta tela */ }
+  marcarFundo();
+});
+// Outra aba trocou o fundo: acompanha.
+window.addEventListener('storage', e => {
+  if (e.key !== 'tauil-fundo') return;
+  if (e.newValue === 'creme') document.documentElement.dataset.fundo = 'creme'; else delete document.documentElement.dataset.fundo;
+  marcarFundo();
+});

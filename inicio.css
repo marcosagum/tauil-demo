@@ -13,7 +13,7 @@
 .topo-acoes { display: flex; gap: 8px; align-items: center; margin-left: auto; }
 
 /* Abertura */
-.abertura { position: relative; padding-top: 224px; isolation: isolate; background: linear-gradient(#15101e, #121212 900px); }
+.abertura { position: relative; padding-top: 224px; isolation: isolate; background: linear-gradient(var(--hero-top), var(--canvas) 900px); }
 .abertura .luz { z-index: -1; }
 .promessa { max-width: 760px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
 .promessa .chip { margin-bottom: 28px; }
@@ -126,3 +126,13 @@
   .hero { font-size: 42px; }
   .acoes .btn { width: 100%; }
 }
+
+/* Desenhos de traço acompanham o fundo escolhido */
+.desenho [stroke="#e7e7e7"], .porta [stroke="#e7e7e7"] { stroke: var(--line-art); }
+.desenho [fill="#1a1a1a"] { fill: var(--panel); }
+.porta [fill="#121212"] { fill: var(--canvas); }
+.desenho [fill="#fff"], .porta [fill="#fff"] { fill: var(--star); }
+.topo-acoes .fundo-troca { margin-right: 4px; }
+
+@media (max-width: 479px) { .topo-site .linha { gap: 10px; } .topo-site .logo-name { font-size: 18px; } }
+.topo-site .logo-name { white-space: nowrap; }
