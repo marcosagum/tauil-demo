@@ -4,17 +4,17 @@
    botões em pílula e gráficos simples (anéis, medidor, pontos, linha e fios). */
 :root {
   --fora: linear-gradient(135deg, #bff6e6 0%, #8fe8d2 48%, #c9f7ea 100%);
-  --quadro: #ffffff;
+  --quadro: #f7f2e8;
   --tinta: #151515; --texto: #2b2b2b; --suave: #8b8b8b; --apagado: #b7b7b7;
-  --linha: #efefef; --linha2: #e3e3e3; --cinza: #f3f3f3; --cinza2: #e8e8e8;
+  --linha: #e9e2d5; --linha2: #dcd4c5; --cinza: #eee7da; --cinza2: #e3dbcc;
   --coral: #e8603c; --coral-h: #d6522f; --coral-suave: #fdeee8; --coral-txt: #c44a27;
-  --anel1: #fdf2ee; --anel2: #f9dfd5; --anel3: #f2bca8; --anel-txt: #4a2a20;
+  --anel1: #fae9e0; --anel2: #f6d8cb; --anel3: #f2bca8; --anel-txt: #4a2a20;
   --disco: #161616; --disco-borda: transparent; --disco-trilho: #3b3b3b; --disco-txt: #ffffff;
   --escuro: #161616; --escuro-txt: #ffffff;
   --sombra: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05);
   --sombra-quadro: 0 30px 80px -34px rgba(10, 70, 58, .45);
   --ok: #2c8a5b; --ok-suave: #e5f4ec; --warn: #9a5c0a; --warn-suave: #fcf0dc; --neg: #c23c2a; --neg-suave: #fbe6e2;
-  --fio: #d2d2d2; --ponto-vazio: #dddddd;
+  --fio: #d0c8b9; --ponto-vazio: #dcd3c3;
   --fonte: 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   color-scheme: light;
 }
@@ -295,7 +295,7 @@ tr.novo td { animation: novo 2.6s ease; }
 .fundo-troca button { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 999px; border: 0; background: none; cursor: pointer; font-size: 11.5px; font-weight: 500; color: var(--suave); }
 .fundo-troca button[aria-pressed="true"] { background: var(--escuro); color: var(--escuro-txt); }
 .amostra { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--apagado); }
-.amostra.claro { background: #fff; } .amostra.preto { background: #111; }
+.amostra.claro { background: #f7f2e8; } .amostra.preto { background: #111; }
 
 /* Janela de nova retirada */
 .veu { position: fixed; inset: 0; background: rgba(8, 30, 26, .42); backdrop-filter: blur(3px); display: grid; place-items: center; z-index: 50; padding: 16px; }

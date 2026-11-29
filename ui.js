@@ -152,17 +152,17 @@ function enviarLink(botao, comAviso) {
   if (comAviso) avisar('Extrato enviado por link ao parceiro.');
 }
 
-// Fundo claro ou preto: a escolha fica guardada no navegador de quem está usando.
+// Fundo creme ou preto: a escolha fica guardada no navegador de quem está usando.
 function botaoFundo() {
   return '<div class="fundo-troca" role="group" aria-label="Cor do fundo">' +
-    '<button type="button" data-fundo-op="claro"><span class="amostra claro"></span><span class="rotulo-fundo">Claro</span></button>' +
+    '<button type="button" data-fundo-op="claro"><span class="amostra claro"></span><span class="rotulo-fundo">Creme</span></button>' +
     '<button type="button" data-fundo-op="preto"><span class="amostra preto"></span><span class="rotulo-fundo">Preto</span></button></div>';
 }
 function marcarFundo() {
   const preto = document.documentElement.dataset.tema === 'preto';
   document.querySelectorAll('[data-fundo-op]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.fundoOp === 'preto') === preto)));
   const cor = document.querySelector('meta[name="theme-color"]');
-  if (cor) cor.content = preto ? '#141414' : '#ffffff';
+  if (cor) cor.content = preto ? '#141414' : '#f7f2e8';
 }
 document.querySelectorAll('[data-fundo-troca]').forEach(el => { el.outerHTML = botaoFundo(); });
 marcarFundo();
