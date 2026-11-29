@@ -1,0 +1,103 @@
+// Gráficos da demonstração, desenhados em SVG a partir de atributos data-* (sem bibliotecas).
+// medidor: disco escuro com arco coral | aneis: círculos um dentro do outro | pontos: grade de bolinhas
+// linha: linha com pontos | fios: barrinhas finas | comparar: dois marcadores numa grade | selo: flor coral.
+
+function medidor(el, pct) {
+  const r = 52, volta = 2 * Math.PI * r;
+  const cheio = Math.max(0, Math.min(100, pct));
+  const rot = el.dataset.rotulo || '';
+  el.innerHTML = '<svg viewBox="0 0 150 150" role="img" aria-label="' + pct + '% ' + rot + '">' +
+    '<circle cx="75" cy="75" r="72" class="m-disco"/>' +
+    '<circle cx="75" cy="75" r="' + r + '" class="m-trilho"/>' +
+    '<circle cx="75" cy="75" r="' + r + '" class="m-arco' + (pct >= 100 ? ' alto' : '') + '" stroke-dasharray="' +
+    (volta * cheio / 100).toFixed(1) + ' ' + volta.toFixed(1) + '" transform="rotate(-90 75 75)"/>' +
+    '<text x="75" y="81" class="m-pct">' + pct + '%</text>' +
+    '<text x="75" y="99" class="m-rot">' + rot + '</text></svg>';
+}
+
+function aneis(el) {
+  const dados = JSON.parse(el.dataset.aneis);
+  const R = [128, 103, 79, 54], H = 260;
+  let s = '';
+  dados.forEach((d, i) => { s += '<circle cx="130" cy="' + (H - R[i]) + '" r="' + R[i] + '" class="anel a' + i + '"/>'; });
+  dados.forEach((d, i) => {
+    const ultimo = i === dados.length - 1;
+    const y = ultimo ? H - R[i] : ((H - 2 * R[i]) + (H - 2 * R[i + 1])) / 2;
+    const cls = ultimo ? ' dentro' : '';
+    s += '<text x="130" y="' + (y - 1) + '" class="anel-v' + cls + '">' + d[0] + '</text>' +
+         '<text x="130" y="' + (y + 13) + '" class="anel-r' + cls + '">' + d[1] + '</text>';
+  });
+  el.innerHTML = '<svg viewBox="0 0 260 260" role="img" aria-label="' + dados.map(d => d[1] + ': ' + d[0]).join('; ') + '">' + s + '</svg>';
+}
+
+function pontos(el) {
+  const total = +el.dataset.total, cheios = +el.dataset.cheios, col = +(el.dataset.colunas || 9), g = 15, r = 5;
+  const linhas = Math.ceil(total / col);
+  let s = '';
+  for (let i = 0; i < total; i++) {
+    s += '<circle cx="' + (r + (i % col) * g) + '" cy="' + (r + Math.floor(i / col) * g) + '" r="' + r + '" class="' + (i < cheios ? 'p-cheio' : 'p-vazio') + '"/>';
+  }
+  const w = (col - 1) * g + 2 * r, h = (linhas - 1) * g + 2 * r;
+  el.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + cheios + ' de ' + total + '">' + s + '</svg>';
+}
+
+function linha(el) {
+  const v = el.dataset.linha.split(',').map(Number);
+  const W = 300, H = 110, m = 8;
+  const max = Math.max(...v), min = Math.min(...v);
+  const x = i => m + i * (W - 2 * m) / (v.length - 1);
+  const y = n => m + (1 - (n - min) / (max - min || 1)) * (H - 2 * m);
+  let s = '<polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '" class="l-traco"/>';
+  v.forEach((n, i) => {
+    const cls = n === max ? 'l-pico' : n === min ? 'l-min' : 'l-ponto';
+    s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(n).toFixed(1) + '" r="' + (n === max ? 5.5 : 3.6) + '" class="' + cls + '"/>';
+  });
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (el.dataset.rotulo || 'Linha') + '">' + s + '</svg>';
+}
+
+function fios(el) {
+  const v = el.dataset.fios.split(',').map(Number);
+  const H = 120, g = 13, w = 4;
+  const max = Math.max(...v), media = v.reduce((a, b) => a + b, 0) / v.length;
+  let s = '';
+  v.forEach((n, i) => {
+    const h = Math.max(12, n / max * (H - 6));
+    s += '<rect x="' + i * g + '" y="' + ((H - h) / 2).toFixed(1) + '" width="' + w + '" height="' + h.toFixed(1) + '" rx="2" class="' + (n >= media ? 'f-alto' : 'f-baixo') + '"/>';
+  });
+  el.innerHTML = '<svg viewBox="0 0 ' + ((v.length - 1) * g + w) + ' ' + H + '" role="img" aria-label="' + (el.dataset.rotulo || 'Barras') + '">' + s + '</svg>';
+}
+
+function comparar(el) {
+  // data-comparar='[["Último",62],["Hoje",84]]' → altura em % do quadro
+  const [a, b] = JSON.parse(el.dataset.comparar);
+  const W = 100, H = 104, c = 13;
+  let s = '';
+  for (let x = 0; x <= W; x += c) s += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="' + H + '" class="c-grade"/>';
+  for (let y = 0; y <= H; y += c) s += '<line x1="0" y1="' + y + '" x2="' + W + '" y2="' + y + '" class="c-grade"/>';
+  const marca = (d, x, t) => {
+    const topo = H - d[1] / 100 * H;
+    return '<line x1="' + x + '" y1="' + (topo + 14) + '" x2="' + x + '" y2="' + H + '" class="c-' + t + '"/>' +
+      '<rect x="' + (x - 18) + '" y="' + topo + '" width="36" height="15" rx="7.5" class="c-p' + t + '"/>' +
+      '<text x="' + x + '" y="' + (topo + 10.5) + '" class="c-t' + t + '">' + d[0] + '</text>';
+  };
+  s += marca(a, 26, 'a') + marca(b, 72, 'b');
+  el.innerHTML = '<svg viewBox="-1 -1 ' + (W + 2) + ' ' + (H + 2) + '" role="img" aria-label="' + a[0] + ' contra ' + b[0] + '">' + s + '</svg>';
+}
+
+function selo(el) {
+  let s = '';
+  for (let i = 0; i < 8; i++) {
+    const ang = i * Math.PI / 4;
+    s += '<circle cx="' + (40 + 21 * Math.cos(ang)).toFixed(1) + '" cy="' + (40 + 21 * Math.sin(ang)).toFixed(1) + '" r="12" class="s-petala"/>';
+  }
+  s += '<circle cx="40" cy="40" r="23" class="s-petala"/><circle cx="40" cy="40" r="9.5" class="s-miolo"/>';
+  el.innerHTML = '<svg viewBox="0 0 80 80" width="66" height="66" aria-hidden="true">' + s + '</svg>';
+}
+
+document.querySelectorAll('[data-medidor]').forEach(el => medidor(el, +el.dataset.medidor));
+document.querySelectorAll('[data-aneis]').forEach(aneis);
+document.querySelectorAll('[data-total][data-cheios]').forEach(pontos);
+document.querySelectorAll('[data-linha]').forEach(linha);
+document.querySelectorAll('[data-fios]').forEach(fios);
+document.querySelectorAll('[data-comparar]').forEach(comparar);
+document.querySelectorAll('[data-selo]').forEach(selo);

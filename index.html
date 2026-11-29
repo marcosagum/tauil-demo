@@ -1,159 +1,48 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#121212"><title>Tauil System · demonstração</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('creme')!==-1||localStorage.getItem('tauil-fundo')==='creme')document.documentElement.dataset.fundo='creme'}catch(e){}</script><link rel="stylesheet" href="inicio.css"></head>
-<body class="site">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><title>Tauil System · demonstração</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
+<body>
+<div class="app solo">
+<main class="inicio">
+  <header class="inicio-topo">
+    <a class="logo" href="index.html"><div class="logo-mark"><span style="height:7px"></span><span style="height:11px"></span><span style="height:16px"></span></div><div class="logo-name">Tauil System<small>Bar e food trucks</small></div></a>
+    <div class="cabeca-dir" style="margin-left:0"><span data-fundo-troca></span><a class="btn sm" href="celular-app.html"><i data-i="celular"></i>Celular</a><a class="btn sm coral" href="painel.html">Abrir o painel</a></div>
+  </header>
 
-<header class="topo-site">
-  <div class="linha">
-    <a class="logo" href="index.html"><div class="logo-mark"><span style="height:7px"></span><span style="height:11px"></span><span style="height:17px"></span></div><div class="logo-name">Tauil System</div></a>
-    <nav class="topo-links" aria-label="Telas">
-      <a href="painel.html">Painel</a><a href="retirada.html">Retirada</a><a href="parceiros.html">Parceiros</a><a href="fechamento.html">Fechamento</a>
-    </nav>
-    <div class="topo-acoes"><span data-fundo-troca></span><a class="btn sm" href="celular-retirada.html">Celular</a><a class="btn sm primary" href="painel.html">Abrir o painel</a></div>
-  </div>
-</header>
-
-<main>
-  <section class="abertura">
-    <div class="luz" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="promessa">
-        <span class="chip demo">Demonstração com dados de exemplo</span>
-        <h1 class="hero">Feche a noite antes de ir embora</h1>
-        <p class="hero-apoio">Maquininha, retirada da produção, parceiros e equipe no mesmo lugar. O relatório fica pronto quando o evento acaba.</p>
-        <div class="acoes"><a class="btn lg primary" href="painel.html">Ver no computador</a><a class="btn lg" href="celular-retirada.html">Ver no celular <i data-i="direita"></i></a></div>
-      </div>
-      <a class="palco" href="painel.html" aria-label="Abrir o painel do evento"><img class="so-preto" src="img/painel.webp" width="2400" height="1500" alt="Painel do evento com faturamento, vendas por hora, pontos de venda e retirada da produção"><img class="so-creme" src="img/painel-creme.webp" width="2400" height="1500" alt="Painel do evento com faturamento, vendas por hora, pontos de venda e retirada da produção"></a>
+  <section class="inicio-hero">
+    <div>
+      <span class="chip demo">Demonstração com dados de exemplo</span>
+      <h1 style="margin-top:18px">Feche a noite <em>antes de ir embora</em></h1>
+      <p>Maquininha, retirada da produção, parceiros e equipe no mesmo lugar. O relatório fica pronto quando o evento acaba.</p>
+      <div class="inicio-acoes"><a class="btn lg coral" href="painel.html"><i data-i="computador"></i>Ver no computador</a><a class="btn lg" href="celular-retirada.html">Ver no celular <i data-i="direita"></i></a></div>
     </div>
-  </section>
-
-  <section class="capitulo wrap">
-    <div class="cap-cabeca">
-      <h2 class="cap-titulo">Cada lata tem dono</h2>
-      <p class="lead">O que sai do bar para a produção e para o camarim fica registrado na hora, com quem retirou e contra o limite combinado.</p>
-    </div>
-    <div class="painel-ilustrado">
-      <div class="pi-topo">
-        <div>
-          <div class="pi-titulo">Retirada da produção</div>
-          <p class="pi-apoio">Um toque no celular de quem está no balcão. O total aparece no painel, no app e no relatório do evento.</p>
-          <a class="btn" href="retirada.html" style="margin-top:28px">Ver a retirada <i data-i="direita"></i></a>
-        </div>
-        <svg class="desenho" viewBox="80 20 440 340" role="img" aria-label="Desenho de duas caixas de bebida empilhadas, com uma face iluminada">
-          <defs>
-            <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c27a"/><stop offset=".5" stop-color="#9a7bf5"/><stop offset="1" stop-color="#4b36b0"/></linearGradient>
-            <filter id="grao" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.35" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter>
-            <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
-          </defs>
-          <path d="M90 340 C 200 337, 330 343, 455 338" fill="none" stroke="#e7e7e7" stroke-opacity=".5" stroke-width="1"/>
-          <g fill="#1a1a1a" stroke="#e7e7e7" stroke-width="1" stroke-linejoin="round">
-            <path d="M260 330 L156.1 270 L156.1 180 L260 240 Z"/>
-            <path d="M260 330 L398.6 250 L398.6 160 L260 240 Z"/>
-            <path d="M260 240 L398.6 160 L294.7 100 L156.1 180 Z"/>
-          </g>
-          <g fill="none" stroke="#e7e7e7" stroke-opacity=".55" stroke-width="1">
-            <path d="M260 300 L156.1 240 M260 270 L156.1 210 M260 300 L398.6 220 M260 270 L398.6 190"/>
-            <path d="M200 255 l22 12.7 M320 255 l22 -12.7" stroke-opacity=".8" stroke-linecap="round" stroke-width="3"/>
-          </g>
-          <path d="M264.3 222.5 L368.2 162.5 L368.2 92.5 L264.3 152.5 Z" fill="url(#face)" filter="url(#halo)" opacity=".55"/>
-          <g fill="#1a1a1a" stroke="#e7e7e7" stroke-width="1" stroke-linejoin="round">
-            <path d="M264.3 222.5 L186.4 177.5 L186.4 107.5 L264.3 152.5 Z"/>
-            <path d="M264.3 152.5 L368.2 92.5 L290.3 47.5 L186.4 107.5 Z"/>
-          </g>
-          <path d="M264.3 222.5 L368.2 162.5 L368.2 92.5 L264.3 152.5 Z" fill="url(#face)" filter="url(#grao)"/>
-          <path d="M264.3 222.5 L368.2 162.5 L368.2 92.5 L264.3 152.5 Z" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linejoin="round"/>
-          <path d="M264.3 187.5 L186.4 142.5" fill="none" stroke="#e7e7e7" stroke-opacity=".55"/>
-          <g fill="#fff">
-            <path d="M438 58 Q438 70 450 70 Q438 70 438 82 Q438 70 426 70 Q438 70 438 58Z"/>
-            <path d="M120 88 Q120 96 128 96 Q120 96 120 104 Q120 96 112 96 Q120 96 120 88Z" opacity=".8"/>
-            <path d="M476 230 Q476 236 482 236 Q476 236 476 242 Q476 236 470 236 Q476 236 476 230Z" opacity=".6"/>
-          </g>
-        </svg>
-      </div>
-      <div class="pi-base">
-        <div><i data-i="celular"></i><b>Registro em um toque</b><span>Item, quantidade e para quem. Sem papel no balcão.</span></div>
-        <div><i data-i="limite"></i><b>Limite combinado</b><span>O sistema avisa quando a produção chega perto do valor acertado.</span></div>
-        <div><i data-i="retirada"></i><b>Produção ou artístico</b><span>Cada retirada separada por destino e por quem levou.</span></div>
-        <div><i data-i="dinheiro"></i><b>Cobrança no fechamento</b><span>O total entra sozinho nas contas da noite.</span></div>
+    <div class="vitrine">
+      <div class="aneis" style="width:250px" data-aneis='[["84,3 mil","Vendido no evento"],["58,8 mil","Fica com você"],["52,5 mil","Vendas do Bar"],["51,5 mil","Bar, após taxas"]]'></div>
+      <div style="display:flex;flex-direction:column;gap:26px">
+        <a class="centro" href="retirada.html" style="align-items:flex-start;text-align:left">
+          <span class="rotulo">Retirada da produção</span>
+          <div class="medidor" style="width:120px;height:120px" data-ret="medidor" data-rotulo="do limite"></div>
+        </a>
+        <a href="equipe.html">
+          <span class="rotulo">Equipe com Pix pronto</span>
+          <div class="pontos" style="margin-top:10px" data-total="18" data-cheios="17" data-colunas="9"></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="capitulo wrap">
-    <div class="assimetrico">
-      <div class="texto">
-        <h2 class="split-titulo">A conta dos parceiros sai pronta</h2>
-        <p class="lead">Hambúrguer e espetinho vendem na sua maquininha. O sistema separa a comissão e manda o extrato por link.</p>
-        <ul class="lista-ico">
-          <li><i data-i="parceiros"></i>Regra de comissão por parceiro</li>
-          <li><i data-i="link"></i>Extrato enviado por link</li>
-          <li><i data-i="check"></i>Repasse conferido antes de pagar</li>
-        </ul>
-        <a class="btn" href="parceiros.html">Ver parceiros <i data-i="direita"></i></a>
-      </div>
-      <a href="parceiros.html" aria-label="Abrir a tela de parceiros"><img class="so-preto tela" src="img/parceiros.webp" width="2400" height="1500" alt="Tela de parceiros com o que cada ponto vendeu, a comissão e o repasse" loading="lazy"><img class="so-creme tela" src="img/parceiros-creme.webp" width="2400" height="1500" alt="Tela de parceiros com o que cada ponto vendeu, a comissão e o repasse" loading="lazy"></a>
-    </div>
-  </section>
-
-  <section class="capitulo wrap">
-    <div class="cap-cabeca">
-      <h2 class="cap-titulo">A mesma noite em todas as telas</h2>
-      <p class="lead">Do primeiro copo ao fechamento das maquininhas, cada parte conversa com a outra.</p>
-    </div>
-    <div class="trio">
-      <div>
-        <a class="midia pc" href="fechamento.html" aria-label="Abrir o fechamento"><img class="so-preto" src="img/fechamento.webp" alt="Fechamento do bar com as maquininhas conferidas" loading="lazy"><img class="so-creme" src="img/fechamento-creme.webp" alt="Fechamento do bar com as maquininhas conferidas" loading="lazy"></a>
-        <h3>Fechamento conferido</h3>
-        <p>Cada maquininha comparada com o que deveria ter entrado, com a diferença explicada.</p>
-      </div>
-      <div>
-        <a class="midia cel" href="celular-retirada.html" aria-label="Abrir a retirada no celular"><img class="so-preto" src="img/celular-retirada.webp" alt="Tela de retirada da produção no celular" loading="lazy"><img class="so-creme" src="img/celular-retirada-creme.webp" alt="Tela de retirada da produção no celular" loading="lazy"></a>
-        <h3>Retirada no balcão</h3>
-        <p>A tela de quem está no bar: registra, filtra e acompanha o limite.</p>
-      </div>
-      <div>
-        <a class="midia cel" href="celular-app.html" aria-label="Abrir o app do evento"><img class="so-preto" src="img/celular-app.webp" alt="App do evento com o faturamento ao vivo" loading="lazy"><img class="so-creme" src="img/celular-app-creme.webp" alt="App do evento com o faturamento ao vivo" loading="lazy"></a>
-        <h3>O evento no bolso</h3>
-        <p>Faturamento ao vivo e um resumo pronto para mandar no WhatsApp.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="convite wrap">
-    <div class="grade">
-      <div>
-        <h2 class="cap-titulo">Entre na noite de exemplo</h2>
-        <p class="apoio">Clique à vontade: registre uma retirada, envie um extrato e aprove o fechamento. O botão Recomeçar devolve tudo ao início.</p>
-        <div class="acoes"><a class="btn lg primary" href="painel.html">Abrir o painel</a><a class="link-simples" href="celular-retirada.html">Ver no celular <i data-i="direita"></i></a></div>
-      </div>
-      <svg class="porta" viewBox="0 0 400 420" role="img" aria-label="Desenho de uma porta entreaberta com luz do outro lado">
-        <defs>
-          <linearGradient id="vao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7bf5" stop-opacity=".55"/><stop offset=".6" stop-color="#5b43c4" stop-opacity=".35"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".18"/></linearGradient>
-          <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7bf5" stop-opacity=".25"/><stop offset="1" stop-color="#9a7bf5" stop-opacity="0"/></linearGradient>
-        </defs>
-        <rect x="120" y="60" width="160" height="300" fill="url(#vao)"/>
-        <path d="M196 360 L280 360 L338 412 L206 412 Z" fill="url(#chao)"/>
-        <g fill="#fff"><circle cx="236" cy="132" r="1.6"/><circle cx="258" cy="206" r="1.2" opacity=".8"/><circle cx="232" cy="276" r="2.2" opacity=".7"/><circle cx="264" cy="104" r="1.2" opacity=".7"/><circle cx="222" cy="214" r="1" opacity=".6"/>
-          <path d="M250 160 Q250 168 258 168 Q250 168 250 176 Q250 168 242 168 Q250 168 250 160Z"/></g>
-        <path d="M120 60 L196 84 L196 336 L120 360 Z" fill="#121212" stroke="#e7e7e7" stroke-width="1" stroke-linejoin="round"/>
-        <circle cx="185" cy="214" r="3" fill="none" stroke="#e7e7e7" stroke-width="1"/>
-        <path d="M110 361 V50 H290 V361 M120 360 V60 H280 V360" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-linejoin="round"/>
-        <path d="M24 362 C 140 359, 262 364, 376 360" fill="none" stroke="#e7e7e7" stroke-width="1" stroke-opacity=".7"/>
-      </svg>
-    </div>
-  </section>
+  <nav class="telas" aria-label="Telas da demonstração">
+    <a class="tela-link" href="painel.html"><i data-i="painel"></i><b>Painel</b><span>A noite inteira numa tela</span></a>
+    <a class="tela-link" href="retirada.html"><i data-i="retirada"></i><b>Retirada</b><span>O que saiu do bar e para quem</span></a>
+    <a class="tela-link" href="parceiros.html"><i data-i="parceiros"></i><b>Parceiros</b><span>Comissão e repasse prontos</span></a>
+    <a class="tela-link" href="fechamento.html"><i data-i="fechamento"></i><b>Fechamento</b><span>Cada maquininha conferida</span></a>
+    <a class="tela-link" href="equipe.html"><i data-i="equipe"></i><b>Equipe</b><span>Diária, hora extra e Pix</span></a>
+    <a class="tela-link" href="relatorio.html"><i data-i="relatorios"></i><b>Relatório</b><span>Pronto quando o evento acaba</span></a>
+    <a class="tela-link" href="celular-app.html"><i data-i="celular"></i><b>Hoje, no celular</b><span>O resumo da noite no bolso</span></a>
+    <a class="tela-link" href="celular-retirada.html"><i data-i="mais"></i><b>Retirada no celular</b><span>Um toque no balcão</span></a>
+  </nav>
 </main>
-
-<footer class="rodape-site">
-  <div class="wrap">
-    <div class="diretorio">
-      <div><div class="logo" style="padding:0"><div class="logo-mark"><span style="height:7px"></span><span style="height:11px"></span><span style="height:17px"></span></div><div class="logo-name">Tauil System</div></div><p>Bar e food trucks do evento, num lugar só.</p></div>
-      <div><h4>Durante o evento</h4><a href="painel.html">Painel</a><a href="retirada.html">Retirada da produção</a></div>
-      <div><h4>Depois do evento</h4><a href="fechamento.html">Fechamento</a><a href="parceiros.html">Parceiros</a><a href="relatorio.html">Relatório</a></div>
-      <div><h4>Equipe</h4><a href="equipe.html">Pagamento da equipe</a></div>
-      <div><h4>No celular</h4><a href="celular-retirada.html">Retirada no balcão</a><a href="celular-app.html">App do evento</a></div>
-    </div>
-    <div class="meta"><span>Demonstração com dados de exemplo. Nada aqui é real.</span><span>Tauil System</span></div>
-  </div>
-</footer>
+</div>
 <script src="ui.js"></script>
+<script src="graficos.js"></script>
+<script src="demo.js"></script>
 </body></html>

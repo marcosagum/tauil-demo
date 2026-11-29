@@ -1,58 +1,82 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Fechamento · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('creme')!==-1||localStorage.getItem('tauil-fundo')==='creme')document.documentElement.dataset.fundo='creme'}catch(e){}</script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Fechamento · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
 <body>
 <div class="app">
 <aside id="side" data-on="fechamento"></aside>
-<div class="main">
-<header id="top"></header>
-<div class="content">
-  <div class="page-head">
-    <div><div class="page-title">Fechamento do Bar</div><div class="page-sub">Cada maquininha conferida: o que deveria ter entrado e o que entrou de fato</div></div>
-    <div style="display:flex;gap:10px"><a class="btn" href="relatorio.html"><i data-i="relatorios"></i>Ver relatório</a><button class="btn primary" data-acao="aprovar"><i data-i="check"></i>Aprovar fechamento</button></div>
-  </div>
+<main class="main">
+<header id="top" data-titulo="Fechamento do Bar" data-sub="o que deveria ter entrado e o que entrou de fato"></header>
+<div id="faixa"><button class="btn coral" data-acao="aprovar"><i data-i="check"></i>Aprovar fechamento</button><a class="btn" href="relatorio.html"><i data-i="relatorios"></i>Ver relatório</a></div>
 
-  <div style="display:flex;gap:8px">
-    <span class="btn dark sm">Bar</span><button class="btn sm" data-acao="breve">Hambúrguer</button><button class="btn sm" data-acao="breve">Espetinho</button>
-  </div>
+<div class="abas"><span class="btn escuro sm">Bar</span><button class="btn sm" data-acao="breve">Hambúrguer</button><button class="btn sm" data-acao="breve">Espetinho</button></div>
 
-  <div class="row">
-    <div class="card kpi"><div class="kpi-label">Esperado</div><div class="kpi-val num">R$ 52.480</div><div class="kpi-foot">vendas × preço do cardápio</div></div>
-    <div class="card kpi"><div class="kpi-label">Recebido</div><div class="kpi-val num">R$ 52.430</div><div class="kpi-foot">soma das 3 maquininhas</div></div>
-    <div class="card kpi"><div class="kpi-label">Diferença</div><div class="kpi-val num" style="color:var(--neg)">−R$ 50</div><div class="kpi-foot"><span class="up">Explicada</span> · estorno</div></div>
-    <div class="card kpi hl"><div class="kpi-label">Líquido após taxas</div><div class="kpi-val num">R$ 51.487</div><div class="kpi-foot">taxas das maquininhas: R$ 943</div></div>
-  </div>
-
-  <div class="card" style="padding-bottom:8px">
-    <div class="card-title">Maquininhas</div>
-    <table>
-      <tr><th>Maquininha</th><th>Operador</th><th class="r">Esperado</th><th class="r">Recebido</th><th class="r">Diferença</th><th>Situação</th></tr>
-      <tr><td class="pt-name">Maquininha 1</td><td>Caixa 1</td><td class="r">R$ 18.200</td><td class="r">R$ 18.200</td><td class="r">R$ 0</td><td><span class="chip ok">Conferida</span></td></tr>
-      <tr><td class="pt-name">Maquininha 2</td><td>Caixa 2</td><td class="r">R$ 17.640</td><td class="r">R$ 17.590</td><td class="r" style="color:var(--neg);font-weight:500">−R$ 50</td><td><span class="chip warn">Diferença explicada</span></td></tr>
-      <tr><td class="pt-name">Maquininha 3</td><td>Caixa 3</td><td class="r">R$ 16.640</td><td class="r">R$ 16.640</td><td class="r">R$ 0</td><td><span class="chip ok">Conferida</span></td></tr>
-      <tr class="total"><td>Total do Bar</td><td></td><td class="r">R$ 52.480</td><td class="r">R$ 52.430</td><td class="r">−R$ 50</td><td></td></tr>
-    </table>
-  </div>
-
-  <div class="row">
-    <div class="card" style="flex:1.3">
-      <div class="card-title">Diferença registrada <span class="chip warn">1 de 1 explicada</span></div>
-      <div style="display:flex;gap:14px;align-items:flex-start">
-        <div class="ico-box"><i data-i="alerta"></i></div>
-        <div style="flex:1"><b style="color:var(--heading);font-weight:500">Maquininha 2 · −R$ 50</b><div class="muted" style="margin-top:3px">Estorno de 5 cervejas cobradas em dobro. Registrado pelo Caixa 2 às 23:41, com o comprovante do estorno.</div></div>
-      </div>
-    </div>
-    <div class="card" style="flex:1">
-      <div class="card-title">Etapas do fechamento</div>
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div style="display:flex;gap:10px;align-items:center"><span class="chip ok"><i data-i="check"></i></span>Vendas importadas das maquininhas</div>
-        <div style="display:flex;gap:10px;align-items:center"><span class="chip ok"><i data-i="check"></i></span>Diferenças explicadas</div>
-        <div style="display:flex;gap:10px;align-items:center"><span class="chip grey" data-aprovacao><i data-i="relogio"></i></span>Aprovação do fechamento</div>
-      </div>
-    </div>
-  </div>
+<div class="grade g4">
+  <section class="bloco">
+    <div class="cartao-topo"><span class="marca-cartao">CAIXA 1</span><span class="chip ok">Conferida</span></div>
+    <div class="rotulo" style="margin-top:26px">Recebido na maquininha</div>
+    <div class="cartao-num num"><span class="moeda">R$ </span>18.200</div>
+    <div class="cartao-rodape" style="margin-top:0"><div><div class="rotulo">Esperado</div><div class="valor num" style="font-size:17px">R$ 18.200</div></div><div><div class="rotulo">Taxa</div><div class="valor num" style="font-size:17px">R$ 327</div></div></div>
+  </section>
+  <section class="bloco">
+    <div class="cartao-topo"><span class="marca-cartao">CAIXA 2</span><span class="chip warn">Diferença explicada</span></div>
+    <div class="rotulo" style="margin-top:26px">Recebido na maquininha</div>
+    <div class="cartao-num num"><span class="moeda">R$ </span>17.590</div>
+    <div class="cartao-rodape" style="margin-top:0"><div><div class="rotulo">Esperado</div><div class="valor num" style="font-size:17px">R$ 17.640</div></div><div><div class="rotulo">Diferença</div><div class="valor neg num" style="font-size:17px">−R$ 50</div></div></div>
+  </section>
+  <section class="bloco">
+    <div class="cartao-topo"><span class="marca-cartao">CAIXA 3</span><span class="chip ok">Conferida</span></div>
+    <div class="rotulo" style="margin-top:26px">Recebido na maquininha</div>
+    <div class="cartao-num num"><span class="moeda">R$ </span>16.640</div>
+    <div class="cartao-rodape" style="margin-top:0"><div><div class="rotulo">Esperado</div><div class="valor num" style="font-size:17px">R$ 16.640</div></div><div><div class="rotulo">Taxa</div><div class="valor num" style="font-size:17px">R$ 300</div></div></div>
+  </section>
+  <section class="bloco centro">
+    <span class="topo-icone"><i data-i="maquininha"></i>Maquininhas sem diferença</span>
+    <div class="medidor" data-medidor="67" data-rotulo="2 de 3"></div>
+    <span class="rotulo">a outra tem a diferença explicada</span>
+  </section>
 </div>
-</div>
+
+<section class="divisoria">
+  <div class="grade g4">
+    <div class="bloco">
+      <span class="ico-mini"><i data-i="dinheiro"></i></span><div class="rotulo">Esperado</div><div class="valor num"><span class="moeda">R$ </span>52.480</div><div class="nota">vendas × preço do cardápio</div>
+    </div>
+    <div class="bloco">
+      <span class="ico-mini"><i data-i="maquininha"></i></span><div class="rotulo">Recebido</div><div class="valor num"><span class="moeda">R$ </span>52.430</div><div class="nota">soma das 3 maquininhas</div>
+    </div>
+    <div class="bloco">
+      <span class="ico-mini"><i data-i="alerta"></i></span><div class="rotulo">Diferença</div><div class="valor neg num">−R$ 50</div><div class="nota">explicada · estorno</div>
+    </div>
+    <div class="bloco">
+      <span class="ico-mini"><i data-i="check"></i></span><div class="rotulo">Líquido após taxas</div><div class="valor num"><span class="moeda">R$ </span>51.487</div><div class="nota">taxas das maquininhas: R$ 943</div>
+    </div>
+  </div>
+</section>
+
+<section class="divisoria">
+  <div class="grade g3">
+    <div class="bloco">
+      <h2 class="bloco-titulo">Diferença registrada</h2>
+      <div class="mini-row"><span><b>Caixa 2 · −R$ 50</b><br><span class="rotulo">Estorno de 5 cervejas cobradas em dobro. Registrado pelo Caixa 2 às 23:41, com o comprovante.</span></span></div>
+      <span class="chip warn" style="margin-top:6px">1 de 1 explicada</span>
+    </div>
+    <div class="bloco">
+      <h2 class="bloco-titulo">Etapas do fechamento</h2>
+      <ol class="etapas">
+        <li><span class="chip ok"><i data-i="check"></i></span><span>Vendas importadas<small>das 3 maquininhas</small></span></li>
+        <li><span class="chip ok"><i data-i="check"></i></span><span>Diferenças explicadas<small>1 estorno</small></span></li>
+        <li><span class="chip grey" data-aprovacao><i data-i="relogio"></i></span><span>Aprovação do fechamento<small>libera o relatório da noite</small></span></li>
+      </ol>
+    </div>
+    <div class="bloco aprovar">
+      <div data-selo></div>
+      <b>Tudo conferido</b>
+      <p>Aprove no botão do topo. O relatório da noite fica pronto na hora.</p>
+    </div>
+  </div>
+</section>
+</main>
 </div>
 <script src="ui.js"></script>
+<script src="graficos.js"></script>
 <script src="demo.js"></script>
 </body></html>

@@ -1,34 +1,60 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Retirada da produção · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('creme')!==-1||localStorage.getItem('tauil-fundo')==='creme')document.documentElement.dataset.fundo='creme'}catch(e){}</script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Retirada da produção · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
 <body>
 <div class="app">
 <aside id="side" data-on="retirada"></aside>
-<div class="main">
-<header id="top"></header>
-<div class="content">
-  <div class="page-head">
-    <div><div class="page-title">Retirada da produção</div><div class="page-sub">Tudo o que a produção e o artístico tiraram do bar, com quem, o quê e quanto</div></div>
-    <div style="display:flex;gap:10px"><button class="btn" data-acao="aviso" data-msg="Extrato enviado para a produção por link."><i data-i="enviar"></i>Enviar extrato</button><button class="btn primary" data-acao="nova-retirada"><i data-i="mais"></i>Nova retirada</button></div>
-  </div>
+<main class="main">
+<header id="top" data-titulo="Retirada da produção" data-sub="o que saiu do bar, para quem e quanto"></header>
+<div id="faixa"><button class="btn coral" data-acao="nova-retirada"><i data-i="mais"></i>Nova retirada</button><button class="btn" data-acao="aviso" data-msg="Extrato enviado para a produção por link."><i data-i="enviar"></i>Enviar extrato</button></div>
 
-  <div class="row">
-    <div class="card kpi hl"><div class="kpi-label">Retirado até agora</div><div class="kpi-val num" data-ret="total">R$ 1.268</div><div class="kpi-foot"><span data-ret="qtd">5</span> retiradas registradas</div></div>
-    <div class="card kpi"><div class="kpi-label">Limite combinado</div><div class="kpi-val num">R$ 3.000</div><div class="bar-track"><div class="bar-fill" style="width:42%" data-ret="barra"></div></div><div class="kpi-foot"><span data-ret="pct">42%</span> usado · <span class="chip ok" data-ret="chip" style="padding:2px 8px">Dentro do limite</span></div></div>
-    <div class="card kpi"><div class="kpi-label">Para a produção</div><div class="kpi-val num" data-ret="producao">R$ 740</div><div class="kpi-foot">equipe, palco e técnica</div></div>
-    <div class="card kpi"><div class="kpi-label">Para o artístico</div><div class="kpi-val num" data-ret="artistico">R$ 528</div><div class="kpi-foot">camarins</div></div>
-  </div>
+<div class="grade g4">
+  <section class="bloco centro">
+    <span class="topo-icone"><i data-i="retirada"></i>Limite combinado</span>
+    <div class="medidor" data-ret="medidor" data-rotulo="do limite"></div>
+    <span class="chip ok" data-ret="chip">Dentro do limite</span>
+  </section>
 
-  <div class="card" style="padding-bottom:8px">
-    <div class="card-title">Extrato da retirada <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">Mais recente primeiro</span></div>
-    <table>
-      <thead><tr><th>Hora</th><th>Item</th><th class="r">Quantidade</th><th>Para</th><th>Quem retirou</th><th class="r">Preço</th><th class="r">Valor</th></tr></thead>
-      <tbody data-ret="lista" data-modo="tabela"></tbody>
-    </table>
-  </div>
-  <p class="muted" style="font-size:13px">Experimente: clique em <b>Nova retirada</b>. O total muda aqui, no painel e no celular.</p>
+  <section class="bloco">
+    <div class="total-linha">
+      <div><span class="ico-mini"><i data-i="dinheiro"></i></span><div class="rotulo">Retirado até agora</div><div class="valor lg num" data-ret="total">R$ 1.268</div></div>
+      <button class="sel" data-acao="breve">Hoje <i data-i="seta"></i></button>
+    </div>
+    <div class="rotulo" style="margin-top:18px">de R$ 3.000 combinados · <span data-ret="pct">42%</span> usado</div>
+    <div class="bar-track"><div class="bar-fill" style="width:42%" data-ret="barra"></div></div>
+    <div class="nota"><span data-ret="qtd">5</span> retiradas registradas</div>
+  </section>
+
+  <section class="bloco">
+    <div class="total-linha">
+      <div><span class="ico-mini"><i data-i="equipe"></i></span><div class="rotulo">Para a produção</div><div class="valor num" data-ret="producao">R$ 740</div><div class="nota">equipe, palco e técnica</div></div>
+    </div>
+    <div class="total-linha fim">
+      <div><span class="ico-mini"><i data-i="relogio"></i></span><div class="rotulo">Para o artístico</div><div class="valor num" data-ret="artistico">R$ 528</div><div class="nota">camarins</div></div>
+      <button class="link-coral" data-acao="breve"><i data-i="editar"></i>Mudar<br>o limite</button>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="sub-titulo">Como funciona</div>
+    <ol class="etapas">
+      <li><span class="marca-etapa"><i data-i="retirada"></i></span><span>Pedido no balcão<small>produção ou camarim</small></span></li>
+      <li><span class="marca-etapa"><i data-i="celular"></i></span><span>Registro no celular<small>item, quantidade e quem levou</small></span></li>
+      <li><span class="marca-etapa"><i data-i="relatorios"></i></span><span>Conta no relatório<small>pronta para cobrar</small></span></li>
+    </ol>
+  </section>
 </div>
-</div>
+
+<section class="divisoria">
+  <h2 class="bloco-titulo">Extrato da retirada <small>Mais recente primeiro</small></h2>
+  <div class="tabela"><table>
+    <thead><tr><th>Hora</th><th>Item</th><th class="r">Quantidade</th><th>Para</th><th>Quem retirou</th><th class="r">Preço</th><th class="r">Valor</th></tr></thead>
+    <tbody data-ret="lista" data-modo="tabela"></tbody>
+  </table></div>
+  <p class="nota" style="margin-top:16px">Experimente: clique em <b>Nova retirada</b>. O total muda aqui, no painel e no celular.</p>
+</section>
+</main>
 </div>
 <script src="ui.js"></script>
+<script src="graficos.js"></script>
 <script src="demo.js"></script>
 </body></html>

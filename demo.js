@@ -35,6 +35,8 @@ let filtro = 'Todas';
 let ultimoNovo = -1;
 
 const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+// Mesmo texto de brl, com o "R$" em coral.
+const brlHtml = v => '<span class="moeda">R$ </span>' + Math.round(v).toLocaleString('pt-BR');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const valor = r => r.qtd * r.preco;
 
@@ -46,10 +48,11 @@ function desenhar() {
 
   document.querySelectorAll('[data-ret]').forEach(el => {
     const tipo = el.dataset.ret;
-    if (tipo === 'total') el.textContent = brl(total);
+    if (tipo === 'total') el.innerHTML = brlHtml(total);
     else if (tipo === 'pct') el.textContent = pct + '%';
-    else if (tipo === 'producao') el.textContent = brl(soma('Produção'));
-    else if (tipo === 'artistico') el.textContent = brl(soma('Artístico'));
+    else if (tipo === 'producao') el.innerHTML = brlHtml(soma('Produção'));
+    else if (tipo === 'artistico') el.innerHTML = brlHtml(soma('Artístico'));
+    else if (tipo === 'medidor') medidor(el, pct);
     else if (tipo === 'qtd') el.textContent = retiradas.length;
     else if (tipo === 'barra') { el.style.width = Math.min(pct, 100) + '%'; el.classList.toggle('alto', pct >= 100); }
     else if (tipo === 'chip') {
@@ -65,7 +68,7 @@ function desenharLista(el) {
   // Mais recente primeiro; o índice original marca a linha que acabou de entrar.
   let linhas = retiradas.map((r, i) => ({ r, i })).reverse();
   if (modo === 'celular' && filtro !== 'Todas') linhas = linhas.filter(x => x.r.para === filtro);
-  if (modo === 'mini') linhas = linhas.slice(0, 2);
+  if (modo === 'mini') linhas = linhas.slice(0, 3);
   const novo = i => (i === ultimoNovo ? ' novo' : '');
 
   if (!linhas.length) { el.innerHTML = '<div class="vazio">Nenhuma retirada aqui ainda.</div>'; return; }
@@ -76,7 +79,7 @@ function desenharLista(el) {
       '</td><td class="r">' + brl(r.preco) + '</td><td class="r"><b>' + brl(valor(r)) + '</b></td></tr>').join('');
   } else if (modo === 'mini') {
     el.innerHTML = linhas.map(({ r }) =>
-      '<div class="mini-row"><span><b>' + esc(r.item) + ' × ' + r.qtd + '</b><br><span class="muted" style="font-size:13px">' +
+      '<div class="mini-row"><span><b>' + esc(r.item) + ' × ' + r.qtd + '</b><br><span class="muted" style="font-size:11px">' +
       esc(r.para) + ' · ' + esc(r.hora) + '</span></span><b class="num">' + brl(valor(r)) + '</b></div>').join('');
   } else {
     el.innerHTML = linhas.map(({ r, i }) =>

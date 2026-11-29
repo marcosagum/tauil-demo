@@ -1,4 +1,4 @@
-// Partes que se repetem em todas as telas: ícones, menu lateral, barra do topo e aviso rápido.
+// Partes que se repetem em todas as telas: ícones, menu lateral, cabeçalho, faixa da data e aviso rápido.
 // Abrir uma tela com ?print na URL deixa ela no tamanho exato usado nos prints da apresentação.
 if (location.search.indexOf('print') !== -1) document.documentElement.classList.add('print');
 
@@ -12,7 +12,6 @@ const ICONES = {
   cardapio: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
   relatorios: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
   seta: '<path d="M6 9l6 6 6-6"/>',
-  sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',
   compartilhar: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -24,8 +23,19 @@ const ICONES = {
   celular: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
   baixar: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   direita: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  limite: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/>',
   dinheiro: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  microfone: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  tendencia: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  grafico: '<path d="M3 17l5-5 4 3 5-7 4 4"/>',
+  filtro: '<path d="M4 5h16l-6 8v5l-4 2v-7z"/>',
+  ajuste: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  pontos3: '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
+  fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
+  sair: '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
+  editar: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  maquininha: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="5" width="7" height="5" rx="1"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h.01M15 17h.01"/>',
+  pix: '<path d="M12 3l9 9-9 9-9-9z"/><path d="M8 12h8"/>',
 };
 function icone(nome) {
   return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICONES[nome] + '</svg>';
@@ -36,38 +46,63 @@ document.querySelectorAll('i[data-i]').forEach(el => { el.outerHTML = icone(el.d
 const MENU = [
   ['painel', 'Painel', 'painel.html'],
   ['eventos', 'Eventos', null],
-  ['retirada', 'Retirada da produção', 'retirada.html'],
+  ['retirada', 'Retirada', 'retirada.html'],
   ['parceiros', 'Parceiros', 'parceiros.html'],
   ['fechamento', 'Fechamento', 'fechamento.html'],
   ['equipe', 'Equipe', 'equipe.html'],
   ['cardapio', 'Cardápio', null],
-  ['relatorios', 'Relatório do evento', 'relatorio.html'],
 ];
+const MENU_BAIXO = [
+  ['relatorios', 'Relatório', 'relatorio.html'],
+  ['celular', 'No celular', 'celular-app.html'],
+];
+const LOGO = '<a class="logo" href="index.html"><div class="logo-mark"><span style="height:7px"></span><span style="height:11px"></span><span style="height:16px"></span></div><div class="logo-name">Tauil System<small>Bar e food trucks</small></div></a>';
+const itemMenu = ativo => ([id, nome, href]) => href
+  ? '<a class="nav' + (id === ativo ? ' on' : '') + '" href="' + href + '">' + icone(id) + nome + '</a>'
+  : '<div class="nav off" data-acao="breve">' + icone(id) + nome + '<span class="soon">EM BREVE</span></div>';
+
 const lado = document.getElementById('side');
 if (lado) {
   const ativo = lado.dataset.on;
   lado.className = 'side';
-  lado.innerHTML =
-    '<a class="logo" href="index.html"><div class="logo-mark"><span style="height:8px"></span><span style="height:13px"></span><span style="height:20px"></span></div><div class="logo-name">Tauil System</div></a>' +
-    MENU.map(([id, nome, href]) => href
-      ? '<a class="nav' + (id === ativo ? ' on' : '') + '" href="' + href + '">' + icone(id) + nome + '</a>'
-      : '<div class="nav off" data-acao="breve">' + icone(id) + nome + '<span class="soon">EM BREVE</span></div>'
-    ).join('') +
-    '<div class="side-foot">Demonstração com dados de exemplo.<br><a href="celular-app.html">Ver no celular</a> · <button data-acao="restaurar">Recomeçar</button></div>';
+  lado.innerHTML = LOGO + MENU.map(itemMenu(ativo)).join('') + '<div class="side-sep"></div>' + MENU_BAIXO.map(itemMenu(ativo)).join('') +
+    '<div class="side-foot"><div class="side-nota">Demonstração com dados de exemplo. <button data-acao="restaurar">Recomeçar</button></div>' +
+    '<a class="sair" href="index.html">' + icone('sair') + 'Sair</a></div>';
 
   const aviso = document.createElement('div');
   aviso.className = 'aviso-celular';
   aviso.innerHTML = icone('computador') + 'Esta é a tela do computador.<a href="celular-app.html">Ver a do celular</a>';
   document.body.prepend(aviso);
 }
+
+// Cabeçalho: saudação à esquerda; troca de fundo, nova retirada, pessoa e busca à direita.
 const topo = document.getElementById('top');
 if (topo) {
-  topo.className = 'top';
+  topo.className = 'cabeca';
+  const sub = topo.dataset.sub || '';
   topo.innerHTML =
-    '<div class="event-pick" data-acao="breve">' + icone('eventos') + 'Evento de exemplo · Sáb, 22/11' + icone('seta') + '</div>' +
-    '<span class="chip live">AO VIVO</span>' +
-    '<div class="top-right"><span data-fundo-troca></span><span class="chip demo">DADOS DE EXEMPLO</span><span class="muted" data-acao="aviso" data-msg="Nenhum aviso novo.">' + icone('sino') + '</span><div class="avatar">T</div></div>';
+    '<div class="cabeca-txt"><h1 class="saudacao">' + topo.dataset.titulo + '</h1>' +
+    '<div class="saudacao-sub"><span class="chip live">AO VIVO</span><span class="chip demo">DADOS DE EXEMPLO</span>' + (sub ? '<span>' + sub + '</span>' : '') + '</div></div>' +
+    '<div class="cabeca-dir"><span data-fundo-troca></span>' +
+    '<button class="redondo" data-acao="nova-retirada" aria-label="Nova retirada" title="Nova retirada">' + icone('mais') + '</button>' +
+    '<div class="pessoa"><div class="avatar">T</div><div><b>Tauil</b><span>Dono da operação</span></div></div>' +
+    '<label class="busca">' + icone('busca') + '<input type="search" placeholder="Buscar no evento" aria-label="Buscar no evento" data-busca></label></div>';
 }
+
+// Faixa abaixo do cabeçalho: data do evento, as ações da tela, outros eventos e a pergunta.
+const faixa = document.getElementById('faixa');
+if (faixa) {
+  faixa.classList.add('faixa');
+  faixa.insertAdjacentHTML('afterbegin', '<div class="data"><div class="data-dia">22</div><div class="data-txt">Sábado,<span>Evento de exemplo</span></div></div><div class="faixa-sep"></div>');
+  faixa.insertAdjacentHTML('beforeend', '<button class="redondo" data-acao="breve" aria-label="Outros eventos" title="Outros eventos">' + icone('eventos') + '<span class="marca"></span></button>' +
+    '<form class="perguntar" data-perguntar><input placeholder="Pergunte sobre a noite" aria-label="Pergunte sobre a noite"><button class="redondo sm" type="button" data-acao="breve" aria-label="Perguntar falando">' + icone('microfone') + '</button></form>');
+}
+document.addEventListener('submit', e => {
+  if (e.target.matches('[data-perguntar]')) { e.preventDefault(); avisar('As perguntas sobre a noite entram na versão completa do sistema.'); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('[data-busca]')) { e.preventDefault(); avisar('A busca entra na versão completa do sistema.'); }
+});
 
 // Aviso rápido no rodapé da tela.
 let avisoTimer = null;
@@ -100,6 +135,10 @@ document.addEventListener('click', e => {
     if (st) { st.className = 'chip ok'; st.innerHTML = icone('check'); }
     avisar('Fechamento do Bar aprovado. O relatório já está pronto.');
   }
+  else if (acao === 'nota') {
+    el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
+    avisar('Nota ' + el.textContent + ' registrada. Ela entra no relatório do evento.');
+  }
 });
 function enviarLink(botao, comAviso) {
   const chip = document.createElement('span');
@@ -108,34 +147,36 @@ function enviarLink(botao, comAviso) {
   botao.replaceWith(chip);
   const cont = document.querySelector('[data-extratos]');
   if (cont) cont.textContent = '2 de 2';
+  const med = document.querySelector('[data-medidor-extratos]');
+  if (med && typeof medidor === 'function') medidor(med, 100);
   if (comAviso) avisar('Extrato enviado por link ao parceiro.');
 }
 
-// Fundo preto ou creme: a escolha fica guardada no navegador de quem está usando.
+// Fundo claro ou preto: a escolha fica guardada no navegador de quem está usando.
 function botaoFundo() {
   return '<div class="fundo-troca" role="group" aria-label="Cor do fundo">' +
-    '<button type="button" data-fundo-op="preto"><span class="amostra preto"></span><span class="rotulo-fundo">Preto</span></button>' +
-    '<button type="button" data-fundo-op="creme"><span class="amostra creme"></span><span class="rotulo-fundo">Creme</span></button></div>';
+    '<button type="button" data-fundo-op="claro"><span class="amostra claro"></span><span class="rotulo-fundo">Claro</span></button>' +
+    '<button type="button" data-fundo-op="preto"><span class="amostra preto"></span><span class="rotulo-fundo">Preto</span></button></div>';
 }
 function marcarFundo() {
-  const creme = document.documentElement.dataset.fundo === 'creme';
-  document.querySelectorAll('[data-fundo-op]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.fundoOp === 'creme') === creme)));
+  const preto = document.documentElement.dataset.tema === 'preto';
+  document.querySelectorAll('[data-fundo-op]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.fundoOp === 'preto') === preto)));
   const cor = document.querySelector('meta[name="theme-color"]');
-  if (cor) cor.content = creme ? '#f4efe5' : '#121212';
+  if (cor) cor.content = preto ? '#141414' : '#ffffff';
 }
 document.querySelectorAll('[data-fundo-troca]').forEach(el => { el.outerHTML = botaoFundo(); });
 marcarFundo();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-fundo-op]');
   if (!b) return;
-  if (b.dataset.fundoOp === 'creme') document.documentElement.dataset.fundo = 'creme';
-  else delete document.documentElement.dataset.fundo;
-  try { localStorage.setItem('tauil-fundo', b.dataset.fundoOp); } catch (err) { /* sem armazenamento: vale só nesta tela */ }
+  if (b.dataset.fundoOp === 'preto') document.documentElement.dataset.tema = 'preto';
+  else delete document.documentElement.dataset.tema;
+  try { localStorage.setItem('tauil-tema', b.dataset.fundoOp); } catch (err) { /* sem armazenamento: vale só nesta tela */ }
   marcarFundo();
 });
 // Outra aba trocou o fundo: acompanha.
 window.addEventListener('storage', e => {
-  if (e.key !== 'tauil-fundo') return;
-  if (e.newValue === 'creme') document.documentElement.dataset.fundo = 'creme'; else delete document.documentElement.dataset.fundo;
+  if (e.key !== 'tauil-tema') return;
+  if (e.newValue === 'preto') document.documentElement.dataset.tema = 'preto'; else delete document.documentElement.dataset.tema;
   marcarFundo();
 });

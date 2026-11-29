@@ -1,22 +1,30 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#121212"><title>Retirada da produção · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('creme')!==-1||localStorage.getItem('tauil-fundo')==='creme')document.documentElement.dataset.fundo='creme'}catch(e){}</script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#ffffff"><title>Retirada da produção · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
 <body>
 <div class="phone-page">
   <div class="status"><span>21:47</span><span class="status-ico"><span style="font-size:12px">5G</span><span class="batt"><span></span></span></span></div>
   <div class="m-head">
-    <div class="m-sub" style="justify-content:space-between"><span style="display:flex;gap:8px"><span class="chip demo" style="font-size:11px;padding:3px 9px">DADOS DE EXEMPLO</span></span><span data-fundo-troca></span></div>
-    <div class="m-title" style="margin-top:8px">Retirada da produção</div>
-    <div class="m-sub">Evento de exemplo · Sáb, 22/11</div>
+    <div class="m-topo">
+      <a class="logo" href="index.html"><div class="logo-mark"><span style="height:6px"></span><span style="height:9px"></span><span style="height:13px"></span></div></a>
+      <span data-fundo-troca></span>
+    </div>
+    <div class="m-ola">Retirada da produção</div>
+    <div class="m-data"><div class="data-dia">22</div><div class="data-txt">Sábado,<span>Evento de exemplo</span></div></div>
+    <div class="m-chips"><span class="chip demo">DADOS DE EXEMPLO</span></div>
   </div>
   <div class="m-body">
-    <div class="m-card hl">
-      <div class="m-label">Retirado até agora</div>
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px"><div class="m-big num" data-ret="total">R$ 1.268</div><span class="chip ok" style="font-size:11px" data-ret="chip" data-formato="pct">42% do limite</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:42%" data-ret="barra"></div></div>
-      <div class="m-meta" style="margin-top:6px">Limite combinado: R$ 3.000</div>
+    <div class="m-card m-dupla">
+      <div class="medidor" style="width:112px;height:112px" data-ret="medidor" data-rotulo="do limite"></div>
+      <div>
+        <div class="m-label">Retirado até agora</div>
+        <div class="m-big num" data-ret="total">R$ 1.268</div>
+        <span class="chip ok" data-ret="chip" data-formato="pct">42% do limite</span>
+        <div class="bar-track"><div class="bar-fill" style="width:42%" data-ret="barra"></div></div>
+        <div class="m-meta" style="margin-top:6px">Limite combinado: R$ 3.000</div>
+      </div>
     </div>
     <div class="seg"><button class="on" data-filtro="Todas">Todas</button><button data-filtro="Produção">Produção</button><button data-filtro="Artístico">Artístico</button></div>
-    <div class="m-card" style="padding:4px 16px" data-ret="lista" data-modo="celular"></div>
+    <div class="m-card" style="padding:6px 20px" data-ret="lista" data-modo="celular"></div>
   </div>
   <div class="m-bottom">
     <button class="fab" data-acao="nova-retirada"><i data-i="mais"></i>Nova retirada</button>
@@ -28,5 +36,6 @@
   </div>
 </div>
 <script src="ui.js"></script>
+<script src="graficos.js"></script>
 <script src="demo.js"></script>
 </body></html>

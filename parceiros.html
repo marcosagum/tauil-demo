@@ -1,55 +1,78 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Parceiros · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('creme')!==-1||localStorage.getItem('tauil-fundo')==='creme')document.documentElement.dataset.fundo='creme'}catch(e){}</script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Parceiros · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
 <body>
 <div class="app">
 <aside id="side" data-on="parceiros"></aside>
-<div class="main">
-<header id="top"></header>
-<div class="content">
-  <div class="page-head">
-    <div><div class="page-title">Parceiros do evento</div><div class="page-sub">Quanto cada ponto vendeu, quanto fica com você e quanto vai para cada parceiro</div></div>
-    <div style="display:flex;gap:10px"><button class="btn" data-acao="breve"><i data-i="mais"></i>Novo parceiro</button><button class="btn primary" data-acao="enviar-todos"><i data-i="enviar"></i>Enviar extratos</button></div>
-  </div>
+<main class="main">
+<header id="top" data-titulo="Parceiros do evento" data-sub="quanto fica com você e quanto vai para cada um"></header>
+<div id="faixa"><button class="btn coral" data-acao="enviar-todos"><i data-i="enviar"></i>Enviar extratos</button><button class="btn" data-acao="breve"><i data-i="mais"></i>Novo parceiro</button></div>
 
-  <div class="row">
-    <div class="card kpi hl"><div class="kpi-label">Você recebe</div><div class="kpi-val num">R$ 58.848</div><div class="kpi-foot">Bar + comissões dos parceiros</div></div>
-    <div class="card kpi"><div class="kpi-label">Repasse aos parceiros</div><div class="kpi-val num">R$ 25.472</div><div class="kpi-foot">2 parceiros neste evento</div></div>
-    <div class="card kpi"><div class="kpi-label">Comissões recebidas</div><div class="kpi-val num">R$ 6.368</div><div class="kpi-foot">20% sobre o que os parceiros venderam</div></div>
-    <div class="card kpi"><div class="kpi-label">Extratos</div><div class="kpi-val num" data-extratos>1 de 2</div><div class="kpi-foot">enviados por link</div></div>
-  </div>
+<div class="grade g4">
+  <section class="bloco">
+    <div class="cartao-topo"><span class="marca-cartao">HAMBÚRGUER</span><button class="sel" data-acao="breve">20% <i data-i="seta"></i></button></div>
+    <div class="rotulo" style="margin-top:26px">Repasse ao parceiro</div>
+    <div class="cartao-num num"><span class="moeda">R$ </span>15.120</div>
+    <div class="cartao-botoes"><span class="chip ok">Enviado 01:20</span><button class="btn cinza sm" data-acao="aviso" data-msg="Extrato do Hambúrguer aberto.">Extrato</button></div>
+    <div class="cartao-rodape"><div><div class="rotulo">Sua comissão</div><div class="valor num"><span class="moeda">R$ </span>3.780</div></div><button class="link-coral" data-acao="breve"><i data-i="editar"></i>Ver<br>a regra</button></div>
+  </section>
 
-  <div class="card" style="padding-bottom:8px">
-    <div class="card-title">Conta por ponto de venda</div>
-    <table>
-      <tr><th>Ponto</th><th>Dono</th><th>Regra</th><th class="r">Vendeu</th><th class="r">Você recebe</th><th class="r">Repasse</th><th class="r">Extrato</th></tr>
-      <tr><td><span class="dot" style="background:#e7e7e7"></span><span class="pt-name">Bar</span></td><td>Próprio</td><td class="muted">Sem comissão</td><td class="r">R$ 52.480</td><td class="r">R$ 52.480</td><td class="r">R$ 0</td><td class="r"><span class="chip grey">Não se aplica</span></td></tr>
-      <tr><td><span class="dot" style="background:#8b6cf0"></span><span class="pt-name">Hambúrguer</span></td><td>Parceiro</td><td>20% sobre o bruto</td><td class="r">R$ 18.900</td><td class="r">R$ 3.780</td><td class="r"><b>R$ 15.120</b></td><td class="r"><span class="chip ok">Enviado 01:20</span></td></tr>
-      <tr><td><span class="dot" style="background:#2dd4bf"></span><span class="pt-name">Espetinho</span></td><td>Parceiro</td><td>20% sobre o bruto</td><td class="r">R$ 12.940</td><td class="r">R$ 2.588</td><td class="r"><b>R$ 10.352</b></td><td class="r"><button class="btn sm" data-acao="enviar-link"><i data-i="link"></i>Enviar link</button></td></tr>
-      <tr class="total"><td>Total do evento</td><td></td><td></td><td class="r">R$ 84.320</td><td class="r">R$ 58.848</td><td class="r">R$ 25.472</td><td></td></tr>
-    </table>
-  </div>
+  <section class="bloco">
+    <div class="cartao-topo"><span class="marca-cartao">ESPETINHO</span><button class="sel" data-acao="breve">20% <i data-i="seta"></i></button></div>
+    <div class="rotulo" style="margin-top:26px">Repasse ao parceiro</div>
+    <div class="cartao-num num"><span class="moeda">R$ </span>10.352</div>
+    <div class="cartao-botoes"><button class="btn escuro sm" data-acao="enviar-link"><i data-i="link"></i>Enviar link</button><button class="btn cinza sm" data-acao="aviso" data-msg="Extrato do Espetinho aberto.">Extrato</button></div>
+    <div class="cartao-rodape"><div><div class="rotulo">Sua comissão</div><div class="valor num"><span class="moeda">R$ </span>2.588</div></div><button class="link-coral" data-acao="breve"><i data-i="editar"></i>Ver<br>a regra</button></div>
+  </section>
 
-  <div class="row">
-    <div class="card" style="flex:1">
-      <div class="card-title">Regras combinadas</div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><span><b>Hambúrguer</b><br><span class="muted" style="font-size:13px">Usa a maquininha do Tauil · repasse em até 2 dias</span></span><span class="chip warn">20% do bruto</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);padding-top:12px"><span><b>Espetinho</b><br><span class="muted" style="font-size:13px">Usa a maquininha do Tauil · repasse em até 2 dias</span></span><span class="chip warn">20% do bruto</span></div>
-      </div>
+  <section class="bloco">
+    <div class="total-linha">
+      <div><span class="ico-mini"><i data-i="dinheiro"></i></span><div class="rotulo">Você recebe</div><div class="valor num"><span class="moeda">R$ </span>58.848</div><div class="nota">Bar + comissões</div></div>
+      <button class="sel" data-acao="breve">Hoje <i data-i="seta"></i></button>
     </div>
-    <div class="card" style="flex:1">
-      <div class="card-title">Extrato que o parceiro recebe</div>
+    <div class="total-linha fim">
+      <div><span class="ico-mini"><i data-i="parceiros"></i></span><div class="rotulo">Repasse aos parceiros</div><div class="valor num"><span class="moeda">R$ </span>25.472</div></div>
+    </div>
+  </section>
+
+  <section class="bloco centro">
+    <span class="topo-icone"><i data-i="enviar"></i>Extratos enviados</span>
+    <div class="medidor" data-medidor="50" data-medidor-extratos data-rotulo="enviados"></div>
+    <div class="rotulo"><b class="num" style="color:var(--tinta);font-weight:500;font-size:13px" data-extratos>1 de 2</b> por link</div>
+  </section>
+</div>
+
+<section class="divisoria">
+  <h2 class="bloco-titulo">Conta por ponto de venda</h2>
+  <div class="tabela"><table>
+    <tr><th>Ponto</th><th>Dono</th><th>Regra</th><th class="r">Vendeu</th><th class="r">Você recebe</th><th class="r">Repasse</th></tr>
+    <tr><td><span class="dot" style="background:var(--tinta)"></span><span class="pt-name">Bar</span></td><td>Próprio</td><td class="muted">Sem comissão</td><td class="r num">R$ 52.480</td><td class="r num">R$ 52.480</td><td class="r num">R$ 0</td></tr>
+    <tr><td><span class="dot" style="background:var(--coral)"></span><span class="pt-name">Hambúrguer</span></td><td>Parceiro</td><td>20% sobre o bruto</td><td class="r num">R$ 18.900</td><td class="r num">R$ 3.780</td><td class="r num"><b>R$ 15.120</b></td></tr>
+    <tr><td><span class="dot" style="background:var(--anel3)"></span><span class="pt-name">Espetinho</span></td><td>Parceiro</td><td>20% sobre o bruto</td><td class="r num">R$ 12.940</td><td class="r num">R$ 2.588</td><td class="r num"><b>R$ 10.352</b></td></tr>
+    <tr class="total"><td>Total do evento</td><td></td><td></td><td class="r num">R$ 84.320</td><td class="r num">R$ 58.848</td><td class="r num">R$ 25.472</td></tr>
+  </table></div>
+</section>
+
+<section class="divisoria">
+  <div class="grade g2">
+    <div class="bloco">
+      <h2 class="bloco-titulo">Regras combinadas</h2>
+      <div class="mini-row"><span><b>Hambúrguer</b><br><span class="rotulo">Usa a maquininha do Tauil · repasse em até 2 dias</span></span><span class="chip live">20% do bruto</span></div>
+      <div class="mini-row"><span><b>Espetinho</b><br><span class="rotulo">Usa a maquininha do Tauil · repasse em até 2 dias</span></span><span class="chip live">20% do bruto</span></div>
+    </div>
+    <div class="bloco">
+      <h2 class="bloco-titulo">Extrato que o parceiro recebe</h2>
       <div class="extrato">
-        <div style="display:flex;justify-content:space-between"><b>Hambúrguer · Evento de 22/11</b><span class="chip ok">Conferido</span></div>
-        <div style="display:flex;justify-content:space-between" class="num"><span class="muted">Vendas</span><span>R$ 18.900</span></div>
-        <div style="display:flex;justify-content:space-between" class="num"><span class="muted">Comissão (20%)</span><span>−R$ 3.780</span></div>
-        <div style="display:flex;justify-content:space-between;font-weight:500;color:var(--heading)" class="num"><span>Você recebe</span><span>R$ 15.120</span></div>
+        <div class="linha-ext"><b style="color:var(--tinta);font-weight:500">Hambúrguer · Evento de 22/11</b><span class="chip ok">Conferido</span></div>
+        <div class="linha-ext num"><span class="muted">Vendas</span><span>R$ 18.900</span></div>
+        <div class="linha-ext num"><span class="muted">Comissão (20%)</span><span>−R$ 3.780</span></div>
+        <div class="linha-ext soma num"><span>Você recebe</span><span>R$ 15.120</span></div>
       </div>
     </div>
   </div>
-</div>
-</div>
+</section>
+</main>
 </div>
 <script src="ui.js"></script>
+<script src="graficos.js"></script>
 <script src="demo.js"></script>
 </body></html>

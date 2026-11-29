@@ -1,74 +1,152 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Painel · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('creme')!==-1||localStorage.getItem('tauil-fundo')==='creme')document.documentElement.dataset.fundo='creme'}catch(e){}</script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Painel · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
 <body>
 <div class="app">
 <aside id="side" data-on="painel"></aside>
-<div class="main">
-<header id="top"></header>
-<div class="content">
-  <div class="page-head">
-    <div><div class="page-title">Painel do evento</div><div class="page-sub">Sábado, 22/11 · das 18h às 2h · atualizado há 1 minuto</div></div>
-    <div style="display:flex;gap:10px"><button class="btn" data-acao="aviso" data-msg="Resumo do evento pronto para mandar no WhatsApp."><i data-i="compartilhar"></i>Compartilhar</button><a class="btn dark" href="relatorio.html"><i data-i="relatorios"></i>Relatório</a></div>
-  </div>
+<main class="main">
+<header id="top" data-titulo="Boa noite, Tauil" data-sub="atualizado há 1 minuto"></header>
+<div id="faixa"><a class="btn coral" href="relatorio.html">Ver relatório da noite <i data-i="direita"></i></a></div>
 
-  <div class="row">
-    <div class="card kpi hl"><div class="kpi-label">Faturamento</div><div class="kpi-val num">R$ 84.320</div><div class="kpi-foot"><span class="up">+8%</span> sobre o último evento</div></div>
-    <div class="card kpi"><div class="kpi-label">Público</div><div class="kpi-val num">6.200</div><div class="kpi-foot">pessoas no evento</div></div>
-    <div class="card kpi"><div class="kpi-label">Ticket médio</div><div class="kpi-val num">R$ 17,39</div><div class="kpi-foot">4.850 vendas</div></div>
-    <div class="card kpi"><div class="kpi-label">Gasto por pessoa</div><div class="kpi-val num">R$ 13,60</div><div class="kpi-foot"><span class="up">+R$ 0,90</span> sobre o último</div></div>
-  </div>
-
-  <div class="row">
-    <div class="card" style="flex:2">
-      <div class="card-title">Vendas por hora <span class="chip warn">Pico às 22h · R$ 16.900</span></div>
-      <svg class="grafico" width="800" height="210" viewBox="0 -12 800 212" style="display:block"><defs><linearGradient id="pico" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c27a"/><stop offset=".45" stop-color="#9a7bf5"/><stop offset="1" stop-color="#5b43c4"/></linearGradient></defs>
-        <g text-anchor="middle">
-          <rect x="22" y="154" width="56" height="46" rx="7"/><text x="50" y="146">4,1 mil</text>
-          <rect x="122" y="112" width="56" height="88" rx="7"/><text x="150" y="104">7,8 mil</text>
-          <rect x="222" y="74" width="56" height="126" rx="7"/><text x="250" y="66">11,2 mil</text>
-          <rect x="322" y="36" width="56" height="164" rx="7"/><text x="350" y="28">14,6 mil</text>
-          <rect x="422" y="10" width="56" height="190" rx="7" class="pico"/><text x="450" y="5" class="pico">16,9 mil</text>
-          <rect x="522" y="49" width="56" height="151" rx="7"/><text x="550" y="41">13,4 mil</text>
-          <rect x="622" y="90" width="56" height="110" rx="7"/><text x="650" y="82">9,8 mil</text>
-          <rect x="722" y="127" width="56" height="73" rx="7"/><text x="750" y="119">6,5 mil</text>
-        </g>
-      </svg>
-      <div style="display:flex;width:800px;margin-top:8px" class="muted"><span style="width:100px;text-align:center">18h</span><span style="width:100px;text-align:center">19h</span><span style="width:100px;text-align:center">20h</span><span style="width:100px;text-align:center">21h</span><span style="width:100px;text-align:center">22h</span><span style="width:100px;text-align:center">23h</span><span style="width:100px;text-align:center">0h</span><span style="width:100px;text-align:center">1h</span></div>
+<div class="grade-painel">
+  <!-- Maquininha (no lugar do cartão do modelo) -->
+  <section class="bloco" style="grid-area:maq">
+    <div class="cartao-topo"><span class="marca-cartao">CAIXA 2</span><button class="sel" data-acao="breve">Bar <i data-i="seta"></i></button></div>
+    <div class="rotulo" style="margin-top:26px">Maquininha do Bar · número de série</div>
+    <div class="cartao-num num">***** 0412</div>
+    <div class="cartao-botoes"><a class="btn escuro sm" href="fechamento.html">Conferir</a><button class="btn cinza sm" data-acao="aviso" data-msg="Extrato da maquininha do Caixa 2 enviado para o seu WhatsApp.">Extrato</button></div>
+    <div class="cartao-rodape">
+      <div><div class="rotulo">Taxa desta maquininha hoje</div><div class="valor num"><span class="moeda">R$ </span>316</div></div>
+      <a class="link-coral" href="fechamento.html"><i data-i="editar"></i>Ver todas<br>as taxas</a>
     </div>
-    <div class="card" style="flex:1">
-      <div class="card-title">Por ponto de venda</div>
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <div><div style="display:flex;justify-content:space-between;gap:12px"><span class="pt-name">Bar</span><span class="num" style="white-space:nowrap">R$ 52.480 · 62%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="muted" style="font-size:13px;margin-top:6px">Próprio · 3 maquininhas</div></div>
-        <div><div style="display:flex;justify-content:space-between;gap:12px"><span class="pt-name">Hambúrguer</span><span class="num" style="white-space:nowrap">R$ 18.900 · 22%</span></div><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div><div class="muted" style="font-size:13px;margin-top:6px">Parceiro · comissão de 20%</div></div>
-        <div><div style="display:flex;justify-content:space-between;gap:12px"><span class="pt-name">Espetinho</span><span class="num" style="white-space:nowrap">R$ 12.940 · 15%</span></div><div class="bar-track"><div class="bar-fill" style="width:25%"></div></div><div class="muted" style="font-size:13px;margin-top:6px">Parceiro · comissão de 20%</div></div>
+  </section>
+
+  <!-- Totais -->
+  <section class="bloco" style="grid-area:tot">
+    <div class="total-linha">
+      <div><span class="ico-mini"><i data-i="dinheiro"></i></span><div class="rotulo">Faturamento</div><div class="valor num"><span class="moeda">R$ </span>84.320</div><div class="nota"><span class="alta" style="font-size:12px">+8%</span> sobre o último evento</div></div>
+      <button class="sel" data-acao="breve">Hoje <i data-i="seta"></i></button>
+    </div>
+    <div class="total-linha fim">
+      <div><span class="ico-mini"><i data-i="parceiros"></i></span><div class="rotulo">Repasse aos parceiros</div><div class="valor num"><span class="moeda">R$ </span>25.472</div></div>
+      <a class="link-coral" href="parceiros.html"><i data-i="grafico"></i>Ver por<br>parceiro</a>
+    </div>
+  </section>
+
+  <!-- Retirada da produção: medidor do limite -->
+  <section class="bloco centro" style="grid-area:ret">
+    <a class="topo-icone" href="retirada.html"><i data-i="retirada"></i>Retirada da produção</a>
+    <div class="medidor" data-ret="medidor" data-rotulo="do limite"></div>
+    <div class="rotulo"><b class="num" style="color:var(--tinta);font-weight:500;font-size:13px" data-ret="total">R$ 1.268</b> de R$ 3.000 combinados</div>
+  </section>
+
+  <!-- Equipe em pontos + comparativo com o último evento -->
+  <section class="bloco" style="grid-area:equ">
+    <div class="equ">
+      <a class="equ-txt" href="equipe.html">
+        <span class="icone-solto"><i data-i="equipe"></i></span>
+        <b>18 pessoas</b>
+        <span class="rotulo">17 com Pix pronto · 1 sem chave</span>
+        <div class="pontos" data-total="18" data-cheios="17" data-colunas="9"></div>
+      </a>
+      <a class="comparar" href="relatorio.html" aria-label="Faturamento contra o último evento">
+        <span class="icone-solto"><i data-i="tendencia"></i></span>
+        <div data-comparar='[["Último",58],["Hoje",84]]'></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Do vendido ao que fica (anéis do modelo) -->
+  <section class="bloco" style="grid-area:pon">
+    <h2 class="bloco-titulo">O que fica com você</h2>
+    <div class="aneis" data-aneis='[["84,3 mil","Vendido no evento"],["58,8 mil","Fica com você"],["52,5 mil","Vendas do Bar"],["51,5 mil","Bar, após taxas"]]'></div>
+    <p class="nota" style="text-align:center;margin-top:14px">Hambúrguer e Espetinho são parceiros: deles, só a comissão de 20% fica com você.</p>
+  </section>
+
+  <!-- Movimento da noite -->
+  <section class="bloco" style="grid-area:mov">
+    <div class="mov-topo">
+      <h2 class="bloco-titulo">Movimento da noite</h2>
+      <button class="redondo sm" data-acao="breve" aria-label="Mais opções"><i data-i="pontos3"></i></button>
+      <button class="redondo sm" data-acao="breve" aria-label="Ajustar"><i data-i="ajuste"></i></button>
+      <button class="btn sm" data-acao="breve"><i data-i="filtro"></i>Filtros</button>
+    </div>
+    <div class="mov-filtros">
+      <span class="redondo sm"><i data-i="busca"></i></span>
+      <label class="busca"><input type="search" placeholder="Buscar no movimento" aria-label="Buscar no movimento" data-busca></label>
+      <button class="filtro" data-acao="breve">Bar <span class="pt"></span></button>
+      <button class="filtro" data-acao="breve">Parceiros <i data-i="fechar"></i></button>
+      <button class="filtro" data-acao="breve">Hoje <i data-i="fechar"></i></button>
+    </div>
+    <div class="mov-grade">
+      <div>
+        <div class="valor xl num"><span class="moeda">R$ </span>17,39</div>
+        <div class="rotulo" style="margin:2px 0 18px">Ticket médio de 4.850 vendas. Cada barra é meia hora.</div>
+        <div class="fios" data-fios="1.8,2.3,3.4,4.4,5.1,6.1,6.6,8.0,8.9,8.0,7.0,6.4,5.2,4.6,3.6,2.9" data-rotulo="Vendas a cada meia hora, das 18h à 1h30"></div>
+      </div>
+      <div>
+        <div class="sub-titulo">Fechamento do Bar <button class="redondo sm" style="width:26px;height:26px;border:0" data-acao="breve" aria-label="Mais opções"><i data-i="pontos3"></i></button></div>
+        <ol class="etapas">
+          <li><span class="marca-etapa"><i data-i="maquininha"></i></span><span>Vendas importadas<small>3 maquininhas</small></span></li>
+          <li><span class="marca-etapa"><i data-i="alerta"></i></span><span>Diferença explicada<small>−R$ 50 · estorno</small></span></li>
+          <li><span class="marca-etapa"><i data-i="relogio"></i></span><span>Falta aprovar<small>depois sai o relatório</small></span></li>
+        </ol>
+      </div>
+      <div class="aprovar">
+        <div data-selo></div>
+        <b>Aprovar o fechamento</b>
+        <p>Tudo conferido. Aprove para gerar o relatório da noite.</p>
+        <a class="btn coral sm" href="fechamento.html">Abrir agora</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="row">
-    <div class="card" style="flex:2;padding-bottom:10px">
-      <div class="card-title">Produtos mais vendidos</div>
-      <table>
+  <!-- Vendas por hora (linha do modelo) -->
+  <section class="bloco" style="grid-area:ven">
+    <div class="ven-topo"><span class="icone-solto"><i data-i="grafico"></i></span><div class="valor num"><span class="moeda">R$ </span>16.900</div></div>
+    <div class="linha-g" data-linha="4.1,7.8,11.2,14.6,16.9,13.4,9.8,6.5" data-rotulo="Vendas por hora, das 18h à 1h, com pico às 22h"></div>
+    <div class="linha-rotulos"><span>18h</span><span>20h</span><span>22h</span><span>0h</span><span>1h</span></div>
+    <div class="ven-rodape"><div><b>Vendas por hora</b><span class="rotulo">Pico às 22h · reforçar o bar das 21h às 23h</span></div><span class="alta">+8%</span></div>
+  </section>
+
+  <!-- Avaliação da noite -->
+  <section class="bloco" style="grid-area:ava">
+    <div class="ava-topo"><span class="bolinhas"><i></i><i></i><i class="on"></i></span><button class="redondo sm" style="width:28px;height:28px" data-acao="breve" aria-label="Fechar"><i data-i="fechar"></i></button></div>
+    <div class="rotulo">Avaliação da noite</div>
+    <b class="ava-perg">Como foi a operação de hoje?</b>
+    <div class="notas" role="group" aria-label="Nota de 1 a 5"><button data-acao="nota" aria-pressed="false">1</button><button data-acao="nota" aria-pressed="false">2</button><button data-acao="nota" aria-pressed="false">3</button><button data-acao="nota" aria-pressed="false">4</button><button data-acao="nota" aria-pressed="false">5</button></div>
+    <div class="notas-legenda"><span>Ruim</span><span>Ótima</span></div>
+  </section>
+</div>
+
+<section class="divisoria">
+  <div class="grade g3-painel">
+    <div class="bloco">
+      <h2 class="bloco-titulo">Produtos mais vendidos <small>Bar e parceiros</small></h2>
+      <div class="tabela"><table>
         <tr><th>Produto</th><th>Ponto</th><th class="r">Quantidade</th><th class="r">Total</th></tr>
-        <tr><td class="pt-name">Cerveja lata</td><td>Bar</td><td class="r">2.140</td><td class="r">R$ 21.400</td></tr>
-        <tr><td class="pt-name">Hambúrguer artesanal</td><td>Hambúrguer</td><td class="r">540</td><td class="r">R$ 17.280</td></tr>
-        <tr><td class="pt-name">Drink da casa</td><td>Bar</td><td class="r">610</td><td class="r">R$ 15.250</td></tr>
-        <tr><td class="pt-name">Espetinho de carne</td><td>Espetinho</td><td class="r">860</td><td class="r">R$ 10.320</td></tr>
-        <tr><td class="pt-name">Água 500 ml</td><td>Bar</td><td class="r">1.120</td><td class="r">R$ 5.600</td></tr>
-      </table>
+        <tr><td class="pt-name">Cerveja lata</td><td>Bar</td><td class="r num">2.140</td><td class="r num">R$ 21.400</td></tr>
+        <tr><td class="pt-name">Hambúrguer artesanal</td><td>Hambúrguer</td><td class="r num">540</td><td class="r num">R$ 17.280</td></tr>
+        <tr><td class="pt-name">Drink da casa</td><td>Bar</td><td class="r num">610</td><td class="r num">R$ 15.250</td></tr>
+        <tr><td class="pt-name">Espetinho de carne</td><td>Espetinho</td><td class="r num">860</td><td class="r num">R$ 10.320</td></tr>
+        <tr><td class="pt-name">Água 500 ml</td><td>Bar</td><td class="r num">1.120</td><td class="r num">R$ 5.600</td></tr>
+      </table></div>
     </div>
-    <div class="card" style="flex:1">
-      <div class="card-title"><a href="retirada.html">Retirada da produção</a> <span class="chip ok" data-ret="chip">Dentro do limite</span></div>
-      <div class="kpi-val num" style="font-size:30px" data-ret="total">R$ 1.268</div>
-      <div class="muted" style="margin-top:2px">de R$ 3.000 combinados · <span data-ret="pct">42%</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:42%" data-ret="barra"></div></div>
-      <div style="margin-top:14px" data-ret="lista" data-modo="mini"></div>
-      <a href="retirada.html" class="muted no-print" style="display:block;margin-top:8px;font-size:13px;font-weight:700">Ver todas as retiradas</a>
+    <div class="bloco">
+      <h2 class="bloco-titulo">Por ponto de venda</h2>
+      <div class="mini-row"><span><b>Bar</b><br><span class="rotulo">Próprio · 3 maquininhas</span></span><b class="num">R$ 52.480</b></div>
+      <div class="mini-row"><span><b>Hambúrguer</b><br><span class="rotulo">Parceiro · comissão de 20%</span></span><b class="num">R$ 18.900</b></div>
+      <div class="mini-row"><span><b>Espetinho</b><br><span class="rotulo">Parceiro · comissão de 20%</span></span><b class="num">R$ 12.940</b></div>
+      <div class="mini-row"><span><b>Público</b><br><span class="rotulo">gasto de R$ 13,60 por pessoa</span></span><b class="num">6.200</b></div>
+    </div>
+    <div class="bloco">
+      <h2 class="bloco-titulo">Últimas retiradas <a class="link-coral" href="retirada.html"><i data-i="direita"></i>Ver todas</a></h2>
+      <div class="mini-lista" data-ret="lista" data-modo="mini"></div>
     </div>
   </div>
-</div>
-</div>
+</section>
+</main>
 </div>
 <script src="ui.js"></script>
+<script src="graficos.js"></script>
 <script src="demo.js"></script>
 </body></html>
