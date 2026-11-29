@@ -7,7 +7,8 @@
 <header id="top" data-titulo="Parceiros do evento" data-sub="quanto fica com você e quanto vai para cada um"></header>
 <div id="faixa"><button class="btn coral" data-acao="enviar-todos"><i data-i="enviar"></i>Enviar extratos</button><button class="btn" data-acao="breve"><i data-i="mais"></i>Novo parceiro</button></div>
 
-<div class="grade g4">
+<section class="setor" id="s-parceiros"><header class="setor-cabeca"><span class="setor-ico"><i data-i="parceiros"></i></span><div><h2>Parceiros da noite</h2><p>Repasse, comissão e extratos enviados</p></div></header>
+<div class="setor-grade sg-4">
   <section class="bloco">
     <div class="cartao-topo"><span class="marca-cartao">HAMBÚRGUER</span><button class="sel" data-acao="breve">20% <i data-i="seta"></i></button></div>
     <div class="rotulo" style="margin-top:26px">Repasse ao parceiro</div>
@@ -40,9 +41,10 @@
     <div class="rotulo"><b class="num" style="color:var(--tinta);font-weight:500;font-size:13px" data-extratos>1 de 2</b> por link</div>
   </section>
 </div>
+</section>
 
-<section class="divisoria">
-  <h2 class="bloco-titulo">Conta por ponto de venda</h2>
+<section class="setor" id="s-conta">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="dinheiro"></i></span><div><h2>Conta por ponto de venda</h2><p>Quanto cada ponto vendeu e para onde vai o dinheiro</p></div></header>
   <div class="tabela"><table>
     <tr><th>Ponto</th><th>Dono</th><th>Regra</th><th class="r">Vendeu</th><th class="r">Você recebe</th><th class="r">Repasse</th></tr>
     <tr><td><span class="dot" style="background:var(--tinta)"></span><span class="pt-name">Bar</span></td><td>Próprio</td><td class="muted">Sem comissão</td><td class="r num">R$ 52.480</td><td class="r num">R$ 52.480</td><td class="r num">R$ 0</td></tr>
@@ -52,15 +54,16 @@
   </table></div>
 </section>
 
-<section class="divisoria">
-  <div class="grade g2">
+<section class="setor" id="s-regras">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="editar"></i></span><div><h2>Regras e extrato</h2><p>O que foi combinado e o que o parceiro recebe</p></div></header>
+  <div class="setor-grade sg-2">
     <div class="bloco">
-      <h2 class="bloco-titulo">Regras combinadas</h2>
+      <div class="sub-titulo">Regras combinadas</div>
       <div class="mini-row"><span><b>Hambúrguer</b><br><span class="rotulo">Usa a maquininha do Tauil · repasse em até 2 dias</span></span><span class="chip live">20% do bruto</span></div>
       <div class="mini-row"><span><b>Espetinho</b><br><span class="rotulo">Usa a maquininha do Tauil · repasse em até 2 dias</span></span><span class="chip live">20% do bruto</span></div>
     </div>
     <div class="bloco">
-      <h2 class="bloco-titulo">Extrato que o parceiro recebe</h2>
+      <div class="sub-titulo">Extrato que o parceiro recebe</div>
       <div class="extrato">
         <div class="linha-ext"><b style="color:var(--tinta);font-weight:500">Hambúrguer · Evento de 22/11</b><span class="chip ok">Conferido</span></div>
         <div class="linha-ext num"><span class="muted">Vendas</span><span>R$ 18.900</span></div>

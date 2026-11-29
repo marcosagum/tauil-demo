@@ -152,6 +152,29 @@ function enviarLink(botao, comAviso) {
   if (comAviso) avisar('Extrato enviado por link ao parceiro.');
 }
 
+// Telas com 3 setores ou mais ganham a barra de atalhos logo abaixo da faixa.
+(() => {
+  const setores = [...document.querySelectorAll('.main > .setor[id], .setores > .setor[id]')];
+  const fx = document.getElementById('faixa');
+  if (setores.length < 3 || !fx || document.querySelector('.atalhos')) return;
+  const nav = document.createElement('nav');
+  nav.className = 'atalhos';
+  nav.setAttribute('aria-label', 'Setores da tela');
+  nav.innerHTML = setores.map((st, i) => '<button data-ir="' + st.id + '"><span>' + (i + 1) + '</span>' + st.querySelector('h2').textContent + '</button>').join('');
+  fx.after(nav);
+})();
+
+// Atalhos para os setores da tela: rola até o setor e acende a borda por um instante.
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]');
+  if (!b) return;
+  const alvo = document.getElementById(b.dataset.ir);
+  if (!alvo) return;
+  alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  alvo.classList.add('destaque');
+  setTimeout(() => alvo.classList.remove('destaque'), 1400);
+});
+
 // Fundo creme ou preto: a escolha fica guardada no navegador de quem está usando.
 function botaoFundo() {
   return '<div class="fundo-troca" role="group" aria-label="Cor do fundo">' +

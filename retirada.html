@@ -7,7 +7,8 @@
 <header id="top" data-titulo="Retirada da produção" data-sub="o que saiu do bar, para quem e quanto"></header>
 <div id="faixa"><button class="btn coral" data-acao="nova-retirada"><i data-i="mais"></i>Nova retirada</button><button class="btn" data-acao="aviso" data-msg="Extrato enviado para a produção por link."><i data-i="enviar"></i>Enviar extrato</button></div>
 
-<div class="grade g4">
+<section class="setor" id="s-limite"><header class="setor-cabeca"><span class="setor-ico"><i data-i="retirada"></i></span><div><h2>Limite e totais</h2><p>Quanto já saiu do bar e quanto ainda cabe no combinado</p></div></header>
+<div class="setor-grade sg-4">
   <section class="bloco centro">
     <span class="topo-icone"><i data-i="retirada"></i>Limite combinado</span>
     <div class="medidor" data-ret="medidor" data-rotulo="do limite"></div>
@@ -43,9 +44,10 @@
     </ol>
   </section>
 </div>
+</section>
 
-<section class="divisoria">
-  <h2 class="bloco-titulo">Extrato da retirada <small>Mais recente primeiro</small></h2>
+<section class="setor" id="s-extrato">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="relatorios"></i></span><div><h2>Extrato da retirada</h2><p>Mais recente primeiro</p></div></header>
   <div class="tabela"><table>
     <thead><tr><th>Hora</th><th>Item</th><th class="r">Quantidade</th><th>Para</th><th>Quem retirou</th><th class="r">Preço</th><th class="r">Valor</th></tr></thead>
     <tbody data-ret="lista" data-modo="tabela"></tbody>

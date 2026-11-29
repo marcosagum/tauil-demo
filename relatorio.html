@@ -7,9 +7,10 @@
 <header id="top" data-titulo="Relatório do evento" data-sub="pronto às 02:14, logo depois do fechamento"></header>
 <div id="faixa"><button class="btn coral" data-acao="imprimir"><i data-i="baixar"></i>Baixar PDF</button><button class="btn" data-acao="aviso" data-msg="Relatório pronto para mandar no WhatsApp."><i data-i="compartilhar"></i>WhatsApp</button><button class="btn" data-acao="aviso" data-msg="Link do relatório copiado."><i data-i="link"></i>Copiar link</button></div>
 
-<div class="grade g-rel">
+<section class="setor" id="s-resultado"><header class="setor-cabeca"><span class="setor-ico"><i data-i="grafico"></i></span><div><h2>Resultado da noite</h2><p>O que entrou, o que fica com você e quando vendeu</p></div></header>
+<div class="setor-grade sg-rel">
   <section class="bloco">
-    <h2 class="bloco-titulo">O que fica com você</h2>
+    <div class="sub-titulo">O que fica com você</div>
     <div class="aneis" data-aneis='[["84,3 mil","Vendido no evento"],["58,8 mil","Fica com você"],["52,5 mil","Vendas do Bar"],["51,5 mil","Bar, após taxas"]]'></div>
   </section>
   <section class="bloco">
@@ -30,11 +31,13 @@
     <div class="ven-rodape"><div><b>Vendas por hora</b><span class="rotulo">Pico às 22h · 6.200 pessoas · R$ 13,60 por pessoa</span></div><span class="alta">+8%</span></div>
   </section>
 </div>
+</section>
 
-<section class="divisoria">
-  <div class="grade g-21">
+<section class="setor" id="s-contas">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="dinheiro"></i></span><div><h2>Contas</h2><p>Por ponto de venda e o que ainda falta acertar</p></div></header>
+  <div class="setor-grade sg-21">
     <div class="bloco">
-      <h2 class="bloco-titulo">Resultado por ponto de venda</h2>
+      <div class="sub-titulo">Resultado por ponto de venda</div>
       <div class="tabela"><table>
         <tr><th>Ponto</th><th class="r">Vendeu</th><th class="r">Fica com você</th><th class="r">Repasse</th></tr>
         <tr><td class="pt-name">Bar (próprio)</td><td class="r num">R$ 52.480</td><td class="r num">R$ 52.480</td><td class="r num">R$ 0</td></tr>
@@ -44,7 +47,7 @@
       </table></div>
     </div>
     <div class="bloco">
-      <h2 class="bloco-titulo">Contas da noite</h2>
+      <div class="sub-titulo">Contas da noite</div>
       <div class="mini-row"><span>Retirada da produção a cobrar</span><b class="num" data-ret="total">R$ 1.268</b></div>
       <div class="mini-row"><span class="muted">Para a produção</span><span class="num" data-ret="producao">R$ 740</span></div>
       <div class="mini-row"><span class="muted">Para o artístico</span><span class="num" data-ret="artistico">R$ 528</span></div>
@@ -55,16 +58,17 @@
   </div>
 </section>
 
-<section class="divisoria">
-  <div class="grade g2">
+<section class="setor" id="s-proximo">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="tendencia"></i></span><div><h2>Para o próximo evento</h2><p>O que vendeu mais e o que ajustar</p></div></header>
+  <div class="setor-grade sg-2">
     <div class="bloco">
-      <h2 class="bloco-titulo">O que vendeu mais</h2>
+      <div class="sub-titulo">O que vendeu mais</div>
       <div class="mini-row"><span><b>Cerveja lata</b> · Bar</span><span class="num">2.140 · R$ 21.400</span></div>
       <div class="mini-row"><span><b>Hambúrguer artesanal</b> · Hambúrguer</span><span class="num">540 · R$ 17.280</span></div>
       <div class="mini-row"><span><b>Drink da casa</b> · Bar</span><span class="num">610 · R$ 15.250</span></div>
     </div>
     <div class="bloco">
-      <h2 class="bloco-titulo">Para o próximo evento</h2>
+      <div class="sub-titulo">O que ajustar</div>
       <ol class="etapas">
         <li><span class="marca-etapa"><i data-i="grafico"></i></span><span>Pico de vendas às 22h<small>R$ 16.900 em uma hora</small></span></li>
         <li><span class="marca-etapa"><i data-i="retirada"></i></span><span>Cerveja lata: 2.350 unidades<small>10% a mais que hoje</small></span></li>

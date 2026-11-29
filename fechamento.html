@@ -9,7 +9,8 @@
 
 <div class="abas"><span class="btn escuro sm">Bar</span><button class="btn sm" data-acao="breve">Hambúrguer</button><button class="btn sm" data-acao="breve">Espetinho</button></div>
 
-<div class="grade g4">
+<section class="setor" id="s-maquininhas"><header class="setor-cabeca"><span class="setor-ico"><i data-i="maquininha"></i></span><div><h2>Maquininhas</h2><p>Cada caixa conferido contra o que foi vendido</p></div></header>
+<div class="setor-grade sg-4">
   <section class="bloco">
     <div class="cartao-topo"><span class="marca-cartao">CAIXA 1</span><span class="chip ok">Conferida</span></div>
     <div class="rotulo" style="margin-top:26px">Recebido na maquininha</div>
@@ -17,7 +18,7 @@
     <div class="cartao-rodape" style="margin-top:0"><div><div class="rotulo">Esperado</div><div class="valor num" style="font-size:17px">R$ 18.200</div></div><div><div class="rotulo">Taxa</div><div class="valor num" style="font-size:17px">R$ 327</div></div></div>
   </section>
   <section class="bloco">
-    <div class="cartao-topo"><span class="marca-cartao">CAIXA 2</span><span class="chip warn">Diferença explicada</span></div>
+    <div class="cartao-topo"><span class="marca-cartao">CAIXA 2</span><span class="chip warn">Explicada</span></div>
     <div class="rotulo" style="margin-top:26px">Recebido na maquininha</div>
     <div class="cartao-num num"><span class="moeda">R$ </span>17.590</div>
     <div class="cartao-rodape" style="margin-top:0"><div><div class="rotulo">Esperado</div><div class="valor num" style="font-size:17px">R$ 17.640</div></div><div><div class="rotulo">Diferença</div><div class="valor neg num" style="font-size:17px">−R$ 50</div></div></div>
@@ -34,9 +35,11 @@
     <span class="rotulo">a outra tem a diferença explicada</span>
   </section>
 </div>
+</section>
 
-<section class="divisoria">
-  <div class="grade g4">
+<section class="setor" id="s-totais">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="dinheiro"></i></span><div><h2>Totais do Bar</h2><p>Esperado, recebido e o que sobra depois das taxas</p></div></header>
+  <div class="setor-grade sg-4">
     <div class="bloco">
       <span class="ico-mini"><i data-i="dinheiro"></i></span><div class="rotulo">Esperado</div><div class="valor num"><span class="moeda">R$ </span>52.480</div><div class="nota">vendas × preço do cardápio</div>
     </div>
@@ -52,15 +55,16 @@
   </div>
 </section>
 
-<section class="divisoria">
-  <div class="grade g3">
+<section class="setor" id="s-aprovar">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="fechamento"></i></span><div><h2>Diferenças e aprovação</h2><p>O que precisa de atenção antes de aprovar</p></div></header>
+  <div class="setor-grade sg-3">
     <div class="bloco">
-      <h2 class="bloco-titulo">Diferença registrada</h2>
+      <div class="sub-titulo">Diferença registrada</div>
       <div class="mini-row"><span><b>Caixa 2 · −R$ 50</b><br><span class="rotulo">Estorno de 5 cervejas cobradas em dobro. Registrado pelo Caixa 2 às 23:41, com o comprovante.</span></span></div>
       <span class="chip warn" style="margin-top:6px">1 de 1 explicada</span>
     </div>
     <div class="bloco">
-      <h2 class="bloco-titulo">Etapas do fechamento</h2>
+      <div class="sub-titulo">Etapas do fechamento</div>
       <ol class="etapas">
         <li><span class="chip ok"><i data-i="check"></i></span><span>Vendas importadas<small>das 3 maquininhas</small></span></li>
         <li><span class="chip ok"><i data-i="check"></i></span><span>Diferenças explicadas<small>1 estorno</small></span></li>
