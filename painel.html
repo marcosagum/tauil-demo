@@ -111,31 +111,14 @@
   <section class="setor largo" id="s-fechar">
     <header class="setor-cabeca">
       <span class="setor-ico"><i data-i="fechamento"></i></span>
-      <div><h2>Fechar a noite</h2><p>O que falta para o relatório ficar pronto</p></div>
+      <div><h2>Fechar a noite</h2><p>Quatro passos até o relatório ficar pronto</p></div>
       <a class="link-coral" href="fechamento.html"><i data-i="direita"></i>Fechamento</a>
     </header>
-    <div class="setor-grade sg-fechar">
-      <div class="bloco">
-        <div class="sub-titulo">Fechamento do Bar</div>
-        <ol class="etapas">
-          <li><span class="marca-etapa"><i data-i="maquininha"></i></span><span>Vendas importadas<small>3 maquininhas</small></span></li>
-          <li><span class="marca-etapa"><i data-i="alerta"></i></span><span>Diferença explicada<small>−R$ 50 · estorno</small></span></li>
-          <li><span class="marca-etapa"><i data-i="relogio"></i></span><span>Falta aprovar<small>depois sai o relatório</small></span></li>
-        </ol>
-      </div>
-      <div class="bloco aprovar">
-        <div data-selo></div>
-        <b>Aprovar o fechamento</b>
-        <p>Tudo conferido. Aprove para gerar o relatório da noite.</p>
-        <a class="btn coral sm" href="fechamento.html">Abrir agora</a>
-      </div>
-      <div class="bloco">
-        <div class="ava-topo"><span class="bolinhas"><i></i><i></i><i class="on"></i></span></div>
-        <div class="rotulo">Avaliação da noite</div>
-        <b class="ava-perg">Como foi a operação de hoje?</b>
-        <div class="notas" role="group" aria-label="Nota de 1 a 5"><button data-acao="nota" aria-pressed="false">1</button><button data-acao="nota" aria-pressed="false">2</button><button data-acao="nota" aria-pressed="false">3</button><button data-acao="nota" aria-pressed="false">4</button><button data-acao="nota" aria-pressed="false">5</button></div>
-        <div class="notas-legenda"><span>Ruim</span><span>Ótima</span></div>
-      </div>
+    <nav data-passos aria-label="Passos para fechar a noite"></nav>
+    <div class="avaliar">
+      <div><div class="rotulo">Avaliação da noite</div><b class="ava-perg" style="margin:2px 0 0">Como foi a operação de hoje?</b></div>
+      <div><div class="notas" role="group" aria-label="Nota de 1 a 5"><button data-acao="nota" aria-pressed="false">1</button><button data-acao="nota" aria-pressed="false">2</button><button data-acao="nota" aria-pressed="false">3</button><button data-acao="nota" aria-pressed="false">4</button><button data-acao="nota" aria-pressed="false">5</button></div>
+      <div class="notas-legenda"><span>Ruim</span><span>Ótima</span></div></div>
     </div>
   </section>
 
@@ -168,4 +151,5 @@
 <script src="ui.js"></script>
 <script src="graficos.js"></script>
 <script src="demo.js"></script>
+<script src="noite.js"></script>
 </body></html>

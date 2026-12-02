@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#f7f2e8"><title>Extrato do parceiro · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
+<body>
+<div class="app solo estreito">
+<main class="inicio">
+  <header class="inicio-topo">
+    <a class="logo" href="index.html"><div class="logo-mark"><span style="height:7px"></span><span style="height:11px"></span><span style="height:16px"></span></div><div class="logo-name">Tauil System<small>Extrato do parceiro</small></div></a>
+    <span data-fundo-troca class="no-print"></span>
+  </header>
+
+  <section class="ext-topo">
+    <div class="saudacao-sub"><span class="chip demo">DADOS DE EXEMPLO</span><span class="chip ok">Conferido</span></div>
+    <h1 class="saudacao" data-x="nome"></h1>
+    <p class="nota">Evento de exemplo · Sábado, 22/11 · das 18h às 2h</p>
+    <div class="ext-recebe">
+      <div><div class="rotulo">Você recebe</div><div class="valor xl num" data-x="recebe"></div></div>
+      <div><div class="rotulo">Repasse previsto</div><b class="ext-data">até 24/11</b><div class="nota">2 dias depois do evento, por Pix</div></div>
+    </div>
+  </section>
+
+  <section class="setor">
+    <header class="setor-cabeca"><span class="setor-ico"><i data-i="dinheiro"></i></span><div><h2>A conta</h2><p>Do que você vendeu até o que cai na sua conta</p></div></header>
+    <div class="extrato" style="border:0;padding:0">
+      <div class="linha-ext num"><span class="muted">Vendas na maquininha</span><span data-x="vendas"></span></div>
+      <div class="linha-ext num"><span class="muted">Comissão combinada (20% do bruto)</span><span data-x="comissao"></span></div>
+      <div class="linha-ext soma num"><span>Você recebe</span><span data-x="recebe2"></span></div>
+    </div>
+  </section>
+
+  <section class="setor">
+    <header class="setor-cabeca"><span class="setor-ico"><i data-i="grafico"></i></span><div><h2>Suas vendas por hora</h2><p data-x="pico"></p></div></header>
+    <div class="linha-g" data-x="linha" data-rotulo="Vendas por hora do parceiro"></div>
+    <div class="linha-rotulos"><span>18h</span><span>20h</span><span>22h</span><span>0h</span><span>1h</span></div>
+  </section>
+
+  <section class="setor">
+    <header class="setor-cabeca"><span class="setor-ico"><i data-i="cardapio"></i></span><div><h2>O que vendeu</h2><p>Por produto</p></div></header>
+    <div class="tabela"><table>
+      <thead><tr><th>Produto</th><th class="r">Quantidade</th><th class="r">Preço</th><th class="r">Total</th></tr></thead>
+      <tbody data-x="produtos"></tbody>
+    </table></div>
+  </section>
+
+  <div class="inicio-acoes no-print">
+    <button class="btn coral" data-acao="aviso" data-msg="Confirmação enviada ao Tauil."><i data-i="check"></i>Confirmar que recebi</button>
+    <button class="btn" data-acao="imprimir"><i data-i="baixar"></i>Baixar PDF</button>
+  </div>
+  <p class="nota no-print" style="margin-top:28px">Demonstração: é assim que o parceiro vê o extrato pelo link, sem senha e sem acesso ao resto do sistema. <a href="extrato-parceiro.html" data-x="outro" style="text-decoration:underline"></a> · <a href="parceiros.html" style="text-decoration:underline">Voltar para Parceiros</a></p>
+</main>
+</div>
+<script>
+// Dados de exemplo de cada parceiro. ?p=espetinho na URL troca o parceiro.
+(function () {
+  var PARCEIROS = {
+    hamburguer: { nome: 'Hambúrguer', horas: [0.9, 1.8, 2.6, 3.3, 3.8, 3.0, 2.1, 1.4], pico: 'Pico às 22h, com R$ 3.800 em uma hora',
+      produtos: [['Hambúrguer artesanal', 540, 32], ['Batata frita', 162, 10]] },
+    espetinho: { nome: 'Espetinho', horas: [0.6, 1.2, 1.7, 2.3, 2.6, 2.1, 1.5, 0.94], pico: 'Pico às 22h, com R$ 2.600 em uma hora',
+      produtos: [['Espetinho de carne', 860, 12], ['Espetinho de frango', 262, 10]] }
+  };
+  var id = new URLSearchParams(location.search).get('p') === 'espetinho' ? 'espetinho' : 'hamburguer';
+  var p = PARCEIROS[id];
+  var brl = function (v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); };
+  var vendas = p.produtos.reduce(function (s, x) { return s + x[1] * x[2]; }, 0);
+  var comissao = vendas * 0.2;
+  var x = function (n) { return document.querySelector('[data-x="' + n + '"]'); };
+  x('nome').textContent = p.nome;
+  x('recebe').innerHTML = '<span class="moeda">R$ </span>' + Math.round(vendas - comissao).toLocaleString('pt-BR');
+  x('recebe2').textContent = brl(vendas - comissao);
+  x('vendas').textContent = brl(vendas);
+  x('comissao').textContent = '−' + brl(comissao);
+  x('pico').textContent = p.pico;
+  x('linha').dataset.linha = p.horas.join(',');
+  x('produtos').innerHTML = p.produtos.map(function (l) {
+    return '<tr><td class="pt-name">' + l[0] + '</td><td class="r num">' + l[1].toLocaleString('pt-BR') + '</td><td class="r num">' + brl(l[2]) + '</td><td class="r num"><b>' + brl(l[1] * l[2]) + '</b></td></tr>';
+  }).join('') + '<tr class="total"><td>Total</td><td></td><td></td><td class="r num">' + brl(vendas) + '</td></tr>';
+  var outro = id === 'hamburguer' ? 'espetinho' : 'hamburguer';
+  x('outro').textContent = 'Ver o extrato do ' + PARCEIROS[outro].nome;
+  x('outro').setAttribute('href', 'extrato-parceiro.html?p=' + outro);
+  document.title = 'Extrato do ' + p.nome + ' · Tauil System';
+})();
+</script>
+<script src="ui.js"></script>
+<script src="graficos.js"></script>
+</body></html>

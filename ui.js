@@ -44,22 +44,25 @@ document.querySelectorAll('i[data-i]').forEach(el => { el.outerHTML = icone(el.d
 
 // Menu lateral: [id, nome, endereço]. Sem endereço = "em breve" nesta demonstração.
 const MENU = [
-  ['painel', 'Painel', 'painel.html'],
+  'Antes do evento',
   ['eventos', 'Eventos', null],
-  ['retirada', 'Retirada', 'retirada.html'],
-  ['parceiros', 'Parceiros', 'parceiros.html'],
-  ['fechamento', 'Fechamento', 'fechamento.html'],
-  ['equipe', 'Equipe', 'equipe.html'],
   ['cardapio', 'Cardápio', null],
+  'Durante',
+  ['painel', 'Painel', 'painel.html'],
+  ['retirada', 'Retirada', 'retirada.html'],
+  'Depois',
+  ['fechamento', 'Fechamento', 'fechamento.html'],
+  ['parceiros', 'Parceiros', 'parceiros.html'],
+  ['equipe', 'Equipe', 'equipe.html'],
+  ['relatorios', 'Relatório', 'relatorio.html'],
 ];
 const MENU_BAIXO = [
-  ['relatorios', 'Relatório', 'relatorio.html'],
   ['celular', 'No celular', 'celular-app.html'],
 ];
 const LOGO = '<a class="logo" href="index.html"><div class="logo-mark"><span style="height:7px"></span><span style="height:11px"></span><span style="height:16px"></span></div><div class="logo-name">Tauil System<small>Bar e food trucks</small></div></a>';
-const itemMenu = ativo => ([id, nome, href]) => href
+const itemMenu = ativo => item => { if (typeof item === 'string') return '<div class="nav-grupo">' + item + '</div>'; const [id, nome, href] = item; return href
   ? '<a class="nav' + (id === ativo ? ' on' : '') + '" href="' + href + '">' + icone(id) + nome + '</a>'
-  : '<div class="nav off" data-acao="breve">' + icone(id) + nome + '<span class="soon">EM BREVE</span></div>';
+  : '<div class="nav off" data-acao="breve">' + icone(id) + nome + '<span class="soon">EM BREVE</span></div>'; };
 
 const lado = document.getElementById('side');
 if (lado) {
@@ -95,11 +98,8 @@ if (faixa) {
   faixa.classList.add('faixa');
   faixa.insertAdjacentHTML('afterbegin', '<div class="data"><div class="data-dia">22</div><div class="data-txt">Sábado,<span>Evento de exemplo</span></div></div><div class="faixa-sep"></div>');
   faixa.insertAdjacentHTML('beforeend', '<button class="redondo" data-acao="breve" aria-label="Outros eventos" title="Outros eventos">' + icone('eventos') + '<span class="marca"></span></button>' +
-    '<form class="perguntar" data-perguntar><input placeholder="Pergunte sobre a noite" aria-label="Pergunte sobre a noite"><button class="redondo sm" type="button" data-acao="breve" aria-label="Perguntar falando">' + icone('microfone') + '</button></form>');
+    '<form class="perguntar" data-perguntar><input placeholder="Pergunte sobre a noite" aria-label="Pergunte sobre a noite"><button class="redondo sm" type="submit" aria-label="Perguntar">' + icone('direita') + '</button></form>');
 }
-document.addEventListener('submit', e => {
-  if (e.target.matches('[data-perguntar]')) { e.preventDefault(); avisar('As perguntas sobre a noite entram na versão completa do sistema.'); }
-});
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('[data-busca]')) { e.preventDefault(); avisar('A busca entra na versão completa do sistema.'); }
 });
@@ -115,7 +115,7 @@ function avisar(texto) {
   avisoTimer = setTimeout(() => t.remove(), 2800);
 }
 
-// Ações simples de demonstração (as da retirada ficam em demo.js).
+// Ações simples de demonstração (as da retirada ficam em demo.js; as de fechar a noite, em noite.js).
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-acao]');
   if (!el) return;
@@ -123,35 +123,11 @@ document.addEventListener('click', e => {
   if (acao === 'breve') avisar('Essa parte entra na versão completa do sistema.');
   else if (acao === 'aviso') avisar(el.dataset.msg || 'Feito.');
   else if (acao === 'imprimir') window.print();
-  else if (acao === 'enviar-link') enviarLink(el, true);
-  else if (acao === 'enviar-todos') {
-    document.querySelectorAll('[data-acao="enviar-link"]').forEach(b => enviarLink(b, false));
-    avisar('Extratos enviados por link para todos os parceiros.');
-  }
-  else if (acao === 'aprovar') {
-    el.disabled = true;
-    el.innerHTML = icone('check') + 'Fechamento aprovado';
-    const st = document.querySelector('[data-aprovacao]');
-    if (st) { st.className = 'chip ok'; st.innerHTML = icone('check'); }
-    avisar('Fechamento do Bar aprovado. O relatório já está pronto.');
-  }
   else if (acao === 'nota') {
     el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
     avisar('Nota ' + el.textContent + ' registrada. Ela entra no relatório do evento.');
   }
 });
-function enviarLink(botao, comAviso) {
-  const chip = document.createElement('span');
-  chip.className = 'chip ok';
-  chip.textContent = 'Enviado agora';
-  botao.replaceWith(chip);
-  const cont = document.querySelector('[data-extratos]');
-  if (cont) cont.textContent = '2 de 2';
-  const med = document.querySelector('[data-medidor-extratos]');
-  if (med && typeof medidor === 'function') medidor(med, 100);
-  if (comAviso) avisar('Extrato enviado por link ao parceiro.');
-}
-
 // Telas com 3 setores ou mais ganham a barra de atalhos logo abaixo da faixa.
 (() => {
   const setores = [...document.querySelectorAll('.main > .setor[id], .setores > .setor[id]')];

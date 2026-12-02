@@ -147,7 +147,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-acao]');
   if (el && el.dataset.acao === 'nova-retirada') abrirNovaRetirada();
   if (el && el.dataset.acao === 'restaurar') {
-    try { localStorage.removeItem(CHAVE); } catch (err) { /* ignora */ }
+    try { localStorage.removeItem(CHAVE); localStorage.removeItem('tauil-demo-noite'); } catch (err) { /* ignora */ }
     location.reload();
   }
   const f = e.target.closest('[data-filtro]');

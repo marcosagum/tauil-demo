@@ -9,7 +9,7 @@ function medidor(el, pct) {
   el.innerHTML = '<svg viewBox="0 0 150 150" role="img" aria-label="' + pct + '% ' + rot + '">' +
     '<circle cx="75" cy="75" r="72" class="m-disco"/>' +
     '<circle cx="75" cy="75" r="' + r + '" class="m-trilho"/>' +
-    '<circle cx="75" cy="75" r="' + r + '" class="m-arco' + (pct >= 100 ? ' alto' : '') + '" stroke-dasharray="' +
+    '<circle cx="75" cy="75" r="' + r + '" class="m-arco' + (pct >= 100 ? ' alto' : pct >= 80 ? ' perto' : '') + '" stroke-dasharray="' +
     (volta * cheio / 100).toFixed(1) + ' ' + volta.toFixed(1) + '" transform="rotate(-90 75 75)"/>' +
     '<text x="75" y="81" class="m-pct">' + pct + '%</text>' +
     '<text x="75" y="99" class="m-rot">' + rot + '</text></svg>';
@@ -50,7 +50,9 @@ function linha(el) {
   let s = '<polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '" class="l-traco"/>';
   v.forEach((n, i) => {
     const cls = n === max ? 'l-pico' : n === min ? 'l-min' : 'l-ponto';
-    s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(n).toFixed(1) + '" r="' + (n === max ? 5.5 : 3.6) + '" class="' + cls + '"/>';
+    const dica = '<title>' + ((18 + i) % 24) + 'h · R$ ' + Math.round(n * 1000).toLocaleString('pt-BR') + '</title>';
+    s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(n).toFixed(1) + '" r="' + (n === max ? 5.5 : 3.6) + '" class="' + cls + '"/>' +
+         '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(n).toFixed(1) + '" r="12" class="l-alvo">' + dica + '</circle>';
   });
   el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (el.dataset.rotulo || 'Linha') + '">' + s + '</svg>';
 }
