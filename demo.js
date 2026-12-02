@@ -61,6 +61,7 @@ function desenhar() {
     }
     else if (tipo === 'lista') desenharLista(el);
   });
+  if (typeof desenharSino === 'function') desenharSino();
 }
 
 function desenharLista(el) {

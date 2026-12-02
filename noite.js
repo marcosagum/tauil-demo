@@ -71,6 +71,7 @@ function aplicarNoite() {
     situacao.textContent = noite.aprovado ? 'Fechamento aprovado' : 'Prévia · falta aprovar o fechamento';
   }
   desenharPassos();
+  desenharSino();
 }
 
 // A faixa dos passos entra sozinha nas telas de depois do evento.
@@ -118,6 +119,38 @@ window.addEventListener('storage', e => {
   if (e.key !== CHAVE_NOITE) return;
   noite = Object.assign({ extratos: false, pix: false, aprovado: false }, lerNoite());
   aplicarNoite();
+});
+
+// ---------- Alertas da noite (sino) ----------
+function alertasDaNoite() {
+  const lista = [];
+  const pct = Math.round(retiradas.reduce((t, r) => t + valor(r), 0) / LIMITE * 100);
+  if (pct >= 100) lista.push(['bad', 'Retirada da produção passou do limite', pct + '% do combinado', 'retirada.html']);
+  else if (pct >= 80) lista.push(['warn', 'Retirada da produção perto do limite', pct + '% do combinado', 'retirada.html']);
+  if (!noite.extratos) lista.push(['warn', 'Extrato do Espetinho ainda não enviado', 'R$ 10.352 de repasse', 'parceiros.html']);
+  if (!noite.pix) lista.push(['warn', 'Felipe Nunes está sem chave Pix', '17 de 18 pessoas prontas', 'equipe.html']);
+  if (noite.extratos && noite.pix && !noite.aprovado) lista.push(['ok', 'Tudo pronto para aprovar o fechamento', 'Falta só o último passo', 'fechamento.html']);
+  lista.push(['', 'Caixa 2 com diferença de −R$ 50', 'Já explicada: estorno', 'fechamento.html']);
+  return lista;
+}
+function desenharSino() {
+  const el = document.querySelector('[data-sino]');
+  if (!el) return;
+  const aberto = !!el.querySelector('.alertas:not([hidden])');
+  const lista = alertasDaNoite();
+  const pendentes = lista.filter(a => a[0] === 'warn' || a[0] === 'bad').length;
+  el.innerHTML =
+    '<button class="redondo" type="button" data-abrir-sino aria-expanded="' + aberto + '" aria-label="Alertas da noite: ' + pendentes + ' pedem atenção" title="Alertas da noite">' + icone('sino') +
+    (pendentes ? '<span class="sino-n">' + pendentes + '</span>' : '') + '</button>' +
+    '<div class="alertas"' + (aberto ? '' : ' hidden') + '><div class="sub-titulo">Alertas da noite</div>' +
+    lista.map(a => '<a class="alerta" href="' + a[3] + '"><span class="alerta-pt ' + a[0] + '"></span><span><b>' + a[1] + '</b><small>' + a[2] + '</small></span></a>').join('') + '</div>';
+}
+document.addEventListener('click', e => {
+  const caixa = document.querySelector('[data-sino] .alertas');
+  if (!caixa) return;
+  const botao = e.target.closest('[data-abrir-sino]');
+  if (botao) { caixa.hidden = !caixa.hidden; botao.setAttribute('aria-expanded', String(!caixa.hidden)); }
+  else if (!e.target.closest('.alertas')) caixa.hidden = true;
 });
 
 // ---------- Pergunte sobre a noite ----------

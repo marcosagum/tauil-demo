@@ -12,6 +12,7 @@ const ICONES = {
   cardapio: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
   relatorios: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
   seta: '<path d="M6 9l6 6 6-6"/>',
+  sino: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',
   compartilhar: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -45,8 +46,8 @@ document.querySelectorAll('i[data-i]').forEach(el => { el.outerHTML = icone(el.d
 // Menu lateral: [id, nome, endereço]. Sem endereço = "em breve" nesta demonstração.
 const MENU = [
   'Antes do evento',
-  ['eventos', 'Eventos', null],
-  ['cardapio', 'Cardápio', null],
+  ['eventos', 'Eventos', 'eventos.html'],
+  ['cardapio', 'Cardápio', 'cardapio.html'],
   'Durante',
   ['painel', 'Painel', 'painel.html'],
   ['retirada', 'Retirada', 'retirada.html'],
@@ -86,7 +87,7 @@ if (topo) {
   topo.innerHTML =
     '<div class="cabeca-txt"><h1 class="saudacao">' + topo.dataset.titulo + '</h1>' +
     '<div class="saudacao-sub"><span class="chip live">AO VIVO</span><span class="chip demo">DADOS DE EXEMPLO</span>' + (sub ? '<span>' + sub + '</span>' : '') + '</div></div>' +
-    '<div class="cabeca-dir"><span data-fundo-troca></span>' +
+    '<div class="cabeca-dir"><span data-fundo-troca></span><span class="sino-caixa" data-sino></span>' +
     '<button class="redondo" data-acao="nova-retirada" aria-label="Nova retirada" title="Nova retirada">' + icone('mais') + '</button>' +
     '<div class="pessoa"><div class="avatar">T</div><div><b>Tauil</b><span>Dono da operação</span></div></div>' +
     '<label class="busca">' + icone('busca') + '<input type="search" placeholder="Buscar no evento" aria-label="Buscar no evento" data-busca></label></div>';
@@ -97,7 +98,7 @@ const faixa = document.getElementById('faixa');
 if (faixa) {
   faixa.classList.add('faixa');
   faixa.insertAdjacentHTML('afterbegin', '<div class="data"><div class="data-dia">22</div><div class="data-txt">Sábado,<span>Evento de exemplo</span></div></div><div class="faixa-sep"></div>');
-  faixa.insertAdjacentHTML('beforeend', '<button class="redondo" data-acao="breve" aria-label="Outros eventos" title="Outros eventos">' + icone('eventos') + '<span class="marca"></span></button>' +
+  faixa.insertAdjacentHTML('beforeend', '<a class="redondo" href="eventos.html" aria-label="Outros eventos" title="Outros eventos">' + icone('eventos') + '</a>' +
     '<form class="perguntar" data-perguntar><input placeholder="Pergunte sobre a noite" aria-label="Pergunte sobre a noite"><button class="redondo sm" type="submit" aria-label="Perguntar">' + icone('direita') + '</button></form>');
 }
 document.addEventListener('keydown', e => {

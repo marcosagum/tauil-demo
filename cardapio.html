@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Cardápio · Tauil System</title><link rel="stylesheet" href="app.css"><script>try{if(location.search.indexOf('preto')!==-1||localStorage.getItem('tauil-tema')==='preto')document.documentElement.dataset.tema='preto'}catch(e){}</script></head>
+<body>
+<div class="app">
+<aside id="side" data-on="cardapio"></aside>
+<main class="main">
+<header id="top" data-titulo="Cardápio" data-sub="os preços daqui valem para as vendas e para a retirada da produção"></header>
+<div id="faixa"><button class="btn coral" data-acao="breve"><i data-i="mais"></i>Novo item</button></div>
+
+<section class="setor" id="s-resumo">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="cardapio"></i></span><div><h2>Resumo</h2><p>Quantos itens cada ponto vende e quanto cada um trouxe em 22/11</p></div></header>
+  <div class="setor-grade sg-3">
+    <div class="bloco"><div class="rotulo">Bar · próprio</div><div class="valor num" data-ponto-total="bar"></div><div class="nota">5 itens</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div></div>
+    <div class="bloco"><div class="rotulo">Hambúrguer · parceiro</div><div class="valor num" data-ponto-total="hamburguer"></div><div class="nota">2 itens</div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div></div>
+    <div class="bloco"><div class="rotulo">Espetinho · parceiro</div><div class="valor num" data-ponto-total="espetinho"></div><div class="nota">2 itens</div><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div></div>
+  </div>
+</section>
+
+<section class="setor" id="s-itens">
+  <header class="setor-cabeca"><span class="setor-ico"><i data-i="dinheiro"></i></span><div><h2>Itens e preços</h2><p>Vendidos em 22/11, do que mais trouxe dinheiro para o que menos trouxe</p></div></header>
+  <div class="tabela"><table>
+    <thead><tr><th>Item</th><th>Ponto de venda</th><th class="r">Preço</th><th class="r">Vendidos</th><th class="r">Total</th><th style="width:22%">Peso no ponto</th><th></th></tr></thead>
+    <tbody data-cardapio></tbody>
+  </table></div>
+  <p class="nota" style="margin-top:16px">Quando alguém registra uma retirada da produção, o valor sai do preço deste cardápio.</p>
+</section>
+</main>
+</div>
+<script>
+// Itens de exemplo: [nome, ponto, preço, vendidos]. As somas batem com o painel e com os extratos dos parceiros.
+(function () {
+  var ITENS = [
+    ['Cerveja lata', 'bar', 10, 2140], ['Drink da casa', 'bar', 25, 610], ['Coca lata', 'bar', 7, 900], ['Água 500 ml', 'bar', 5, 1120], ['Energético', 'bar', 15, 262],
+    ['Hambúrguer artesanal', 'hamburguer', 32, 540], ['Batata frita', 'hamburguer', 10, 162],
+    ['Espetinho de carne', 'espetinho', 12, 860], ['Espetinho de frango', 'espetinho', 10, 262]
+  ];
+  var NOMES = { bar: 'Bar', hamburguer: 'Hambúrguer', espetinho: 'Espetinho' };
+  var brl = function (v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); };
+  var totais = {};
+  ITENS.forEach(function (i) { totais[i[1]] = (totais[i[1]] || 0) + i[2] * i[3]; });
+  Object.keys(totais).forEach(function (p) {
+    document.querySelector('[data-ponto-total="' + p + '"]').innerHTML = '<span class="moeda">R$ </span>' + totais[p].toLocaleString('pt-BR');
+  });
+  document.querySelector('[data-cardapio]').innerHTML = ITENS.slice().sort(function (a, b) { return b[2] * b[3] - a[2] * a[3]; }).map(function (i) {
+    var total = i[2] * i[3], peso = Math.round(total / totais[i[1]] * 100);
+    return '<tr><td class="pt-name">' + i[0] + '</td><td>' + NOMES[i[1]] + '</td><td class="r num">' + brl(i[2]) + '</td><td class="r num">' + i[3].toLocaleString('pt-BR') +
+      '</td><td class="r num"><b>' + brl(total) + '</b></td><td><div class="peso"><div class="bar-track"><div class="bar-fill" style="width:' + peso + '%"></div></div><span class="num">' + peso + '%</span></div></td>' +
+      '<td class="r"><button class="btn sm" data-acao="breve">Editar</button></td></tr>';
+  }).join('');
+})();
+</script>
+<script src="ui.js"></script>
+<script src="graficos.js"></script>
+<script src="demo.js"></script>
+<script src="noite.js"></script>
+</body></html>

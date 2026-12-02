@@ -43,6 +43,7 @@ function pontos(el) {
 
 function linha(el) {
   const v = el.dataset.linha.split(',').map(Number);
+  const dicas = el.dataset.dicas ? el.dataset.dicas.split('|') : null;
   const W = 300, H = 110, m = 8;
   const max = Math.max(...v), min = Math.min(...v);
   const x = i => m + i * (W - 2 * m) / (v.length - 1);
@@ -50,7 +51,7 @@ function linha(el) {
   let s = '<polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '" class="l-traco"/>';
   v.forEach((n, i) => {
     const cls = n === max ? 'l-pico' : n === min ? 'l-min' : 'l-ponto';
-    const dica = '<title>' + ((18 + i) % 24) + 'h · R$ ' + Math.round(n * 1000).toLocaleString('pt-BR') + '</title>';
+    const dica = '<title>' + (dicas ? dicas[i] : ((18 + i) % 24) + 'h · R$ ' + Math.round(n * 1000).toLocaleString('pt-BR')) + '</title>';
     s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(n).toFixed(1) + '" r="' + (n === max ? 5.5 : 3.6) + '" class="' + cls + '"/>' +
          '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(n).toFixed(1) + '" r="12" class="l-alvo">' + dica + '</circle>';
   });
