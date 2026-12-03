@@ -10,7 +10,7 @@
     </div>
     <div class="m-ola">Boa noite, Tauil</div>
     <div class="m-data"><div class="data-dia">22</div><div class="data-txt">Sábado,<span>Evento de exemplo · 6.200 pessoas</span></div></div>
-    <div class="m-chips"><span class="chip live">AO VIVO</span><span class="chip demo">DADOS DE EXEMPLO</span></div>
+    <div class="m-chips"><span class="chip live" data-chip-noite>AO VIVO</span><span class="chip demo">DADOS DE EXEMPLO</span></div>
   </div>
   <div class="m-body">
     <div class="m-card">
@@ -24,7 +24,7 @@
 
     <a class="m-card m-dupla" href="celular-retirada.html">
       <div class="medidor" style="width:112px;height:112px" data-ret="medidor" data-rotulo="do limite"></div>
-      <div><div class="m-label">Retirada da produção</div><div class="valor num" data-ret="total">R$ 1.268</div><div class="m-meta">de R$ 3.000 · <span data-ret="pct">42%</span> usado</div><span class="link-coral" style="margin-top:10px"><i data-i="direita"></i>Ver a lista</span></div>
+      <div><div class="m-label">Retirada da produção</div><div class="valor num" data-ret="total">R$ 1.268</div><div class="m-meta">de <span data-ret="limite">R$ 3.000</span> · <span data-ret="pct">42%</span> usado</div><span class="link-coral" style="margin-top:10px"><i data-i="direita"></i>Ver a lista</span></div>
     </a>
 
     <div class="m-card" style="padding:6px 20px">
@@ -36,11 +36,7 @@
   </div>
   <div class="m-bottom">
     <button class="fab" data-acao="aviso" data-msg="Resumo do evento pronto para mandar no WhatsApp."><i data-i="compartilhar"></i>Compartilhar resumo no WhatsApp</button>
-    <nav class="tabbar">
-      <a class="tab on" href="celular-app.html"><i data-i="painel"></i>Hoje</a>
-      <a class="tab" href="celular-retirada.html"><i data-i="retirada"></i>Retirada</a>
-      <a class="tab" href="painel.html"><i data-i="computador"></i>Site completo</a>
-    </nav>
+    <nav class="tabbar"><a class="tab on" href="celular-app.html"><i data-i="painel"></i>Hoje</a><a class="tab" href="celular-retirada.html"><i data-i="retirada"></i>Retirada</a><a class="tab" href="celular-fechar.html"><i data-i="fechamento"></i>Fechar</a><a class="tab" href="painel.html"><i data-i="computador"></i>Site</a></nav>
   </div>
 </div>
 <script src="ui.js"></script>

@@ -10,7 +10,12 @@ const CARDAPIO = [
   { nome: 'Espetinho de carne', preco: 12 },
 ];
 const QUEM = ['Coord. produção', 'Coord. palco', 'Camarim', 'Equipe técnica', 'Segurança'];
-const LIMITE = 3000;
+const CHAVE_LIMITE = 'tauil-demo-limite';
+function lerLimite() {
+  try { const n = Number(localStorage.getItem(CHAVE_LIMITE)); if (n >= 100) return n; } catch (e) { /* segue com o combinado */ }
+  return 3000;
+}
+let LIMITE = lerLimite();
 const INICIAL = [
   { item: 'Cerveja lata', qtd: 36, preco: 10, para: 'Artístico', quem: 'Camarim', hora: '18:50' },
   { item: 'Água 500 ml', qtd: 48, preco: 5, para: 'Produção', quem: 'Coord. produção', hora: '19:15' },
@@ -54,6 +59,7 @@ function desenhar() {
     else if (tipo === 'artistico') el.innerHTML = brlHtml(soma('Artístico'));
     else if (tipo === 'medidor') medidor(el, pct);
     else if (tipo === 'qtd') el.textContent = retiradas.length;
+    else if (tipo === 'limite') el.textContent = brl(LIMITE);
     else if (tipo === 'barra') { el.style.width = Math.min(pct, 100) + '%'; el.classList.toggle('alto', pct >= 100); }
     else if (tipo === 'chip') {
       el.className = 'chip ' + situacao[1];
@@ -144,11 +150,40 @@ function abrirNovaRetirada() {
   form.elements.produto.focus();
 }
 
+function abrirLimite() {
+  const veu = document.createElement('div');
+  veu.className = 'veu';
+  veu.innerHTML =
+    '<form class="janela" role="dialog" aria-modal="true" aria-labelledby="lim-titulo">' +
+    '<h3 id="lim-titulo">Mudar o limite</h3>' +
+    '<p class="muted" style="font-size:13px">Quanto a produção pode retirar neste evento. Passou de 80%, o sistema avisa.</p>' +
+    '<label class="campo"><span>Limite em reais</span><input name="limite" type="number" inputmode="numeric" min="100" max="99999" step="50" value="' + LIMITE + '"></label>' +
+    '<div class="janela-botoes"><button type="button" class="btn" data-fechar>Cancelar</button><button type="submit" class="btn primary">Salvar</button></div></form>';
+  document.body.appendChild(veu);
+  const form = veu.querySelector('form');
+  const fechar = () => { veu.remove(); document.removeEventListener('keydown', tecla); };
+  const tecla = e => { if (e.key === 'Escape') fechar(); };
+  document.addEventListener('keydown', tecla);
+  veu.addEventListener('click', e => { if (e.target === veu || e.target.closest('[data-fechar]')) fechar(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = Math.round(Number(form.elements.limite.value));
+    if (!(n >= 100 && n <= 99999)) { avisar('O limite precisa ficar entre R$ 100 e R$ 99.999.'); return; }
+    LIMITE = n;
+    try { localStorage.setItem(CHAVE_LIMITE, String(n)); } catch (err) { /* ignora */ }
+    fechar();
+    desenhar();
+    avisar('Limite da retirada agora é ' + brl(n) + '.');
+  });
+  form.elements.limite.select();
+}
+
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-acao]');
   if (el && el.dataset.acao === 'nova-retirada') abrirNovaRetirada();
+  if (el && el.dataset.acao === 'limite') abrirLimite();
   if (el && el.dataset.acao === 'restaurar') {
-    try { localStorage.removeItem(CHAVE); localStorage.removeItem('tauil-demo-noite'); } catch (err) { /* ignora */ }
+    try { localStorage.removeItem(CHAVE); localStorage.removeItem(CHAVE_LIMITE); localStorage.removeItem('tauil-demo-noite'); } catch (err) { /* ignora */ }
     location.reload();
   }
   const f = e.target.closest('[data-filtro]');
@@ -159,6 +194,6 @@ document.addEventListener('click', e => {
   }
 });
 // Outra aba registrou uma retirada: atualiza esta também.
-window.addEventListener('storage', e => { if (e.key === CHAVE) { retiradas = carregar(); desenhar(); } });
+window.addEventListener('storage', e => { if (e.key === CHAVE || e.key === CHAVE_LIMITE) { retiradas = carregar(); LIMITE = lerLimite(); desenhar(); } });
 
 desenhar();

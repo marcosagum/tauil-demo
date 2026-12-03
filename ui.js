@@ -180,3 +180,99 @@ window.addEventListener('storage', e => {
   if (e.newValue === 'preto') document.documentElement.dataset.tema = 'preto'; else delete document.documentElement.dataset.tema;
   marcarFundo();
 });
+
+// ---------- Tabelas vivas: buscar, ordenar pelo título e "ver todos" ----------
+// <table data-viva data-nome="pessoas" data-limite="8">; o contador fica em [data-contador] do mesmo setor.
+function numeroDe(txt) {
+  const t = txt.replace(/[R$\s.%]/g, '').replace('−', '-').replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : null;
+}
+document.querySelectorAll('table[data-viva]').forEach(tab => {
+  const corpo = tab.tBodies[0];
+  const nome = tab.dataset.nome || 'linhas';
+  const limite = +(tab.dataset.limite || 0);
+  const setor = tab.closest('.setor') || document;
+  const contador = setor.querySelector('[data-contador]');
+  let todos = !limite, termo = '';
+
+  const barra = document.createElement('div');
+  barra.className = 'tab-barra no-print';
+  barra.innerHTML = '<label class="busca">' + icone('busca') + '<input type="search" data-filtrar placeholder="Buscar em ' + nome + '" aria-label="Buscar em ' + nome + '"></label>';
+  const caixa = tab.closest('.tabela') || tab;
+  caixa.before(barra);
+  const vazio = document.createElement('div');
+  vazio.className = 'vazio';
+  vazio.hidden = true;
+  const pe = document.createElement('div');
+  pe.className = 'tab-pe no-print';
+  caixa.after(vazio, pe);
+
+  function mostrar() {
+    const linhas = [...corpo.rows];
+    const casam = linhas.filter(l => !termo || l.textContent.toLowerCase().includes(termo));
+    const cabem = todos || termo ? casam.length : Math.min(limite, casam.length);
+    linhas.forEach(l => { l.hidden = true; });
+    casam.slice(0, cabem).forEach(l => { l.hidden = false; });
+    vazio.hidden = casam.length > 0;
+    vazio.innerHTML = 'Nada encontrado para <b></b>. Confira se o nome está escrito certo.';
+    vazio.querySelector('b').textContent = '"' + termo + '"';
+    if (contador) contador.textContent = termo ? casam.length + ' de ' + linhas.length + ' encontradas' : 'Mostrando ' + cabem + ' de ' + linhas.length;
+    pe.innerHTML = !limite || termo || linhas.length <= limite ? '' :
+      '<button class="btn sm" type="button" data-ver-todos>' + (todos ? 'Mostrar menos' : 'Ver todas as ' + linhas.length + ' ' + nome) + '</button>';
+  }
+  barra.querySelector('input').addEventListener('input', e => { termo = e.target.value.trim().toLowerCase(); mostrar(); });
+  pe.addEventListener('click', e => { if (e.target.closest('[data-ver-todos]')) { todos = !todos; mostrar(); } });
+
+  [...tab.tHead.rows[0].cells].forEach((th, col) => {
+    if (!th.textContent.trim()) return;
+    th.classList.add('ordenavel');
+    th.tabIndex = 0;
+    th.setAttribute('role', 'button');
+    th.title = 'Ordenar por ' + th.textContent.trim().toLowerCase();
+    const ordenar = () => {
+      const sobe = th.getAttribute('aria-sort') !== 'ascending';
+      [...tab.tHead.rows[0].cells].forEach(c => c.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', sobe ? 'ascending' : 'descending');
+      const chave = l => l.cells[col].textContent.trim();
+      [...corpo.rows].sort((a, b) => {
+        const x = numeroDe(chave(a)), y = numeroDe(chave(b));
+        const d = x !== null && y !== null ? x - y : chave(a).localeCompare(chave(b), 'pt-BR');
+        return sobe ? d : -d;
+      }).forEach(l => corpo.appendChild(l));
+      mostrar();
+    };
+    th.addEventListener('click', ordenar);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordenar(); } });
+  });
+  mostrar();
+});
+
+// ---------- Números grandes sobem de zero até o valor ao abrir a tela ----------
+(() => {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const DURA = 500;
+  const alvos = [];
+  document.querySelectorAll('.valor.num, .m-big.num').forEach(el => {
+    if (el.dataset.ret || el.closest('[data-ret]')) return;
+    const no = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue));
+    if (!no) return;
+    const m = no.nodeValue.match(/^([^\d]*)([\d.]+)(,\d+)?([\s\S]*)$/);
+    if (!m) return;
+    const casas = m[3] ? m[3].length - 1 : 0;
+    alvos.push({ no, texto: no.nodeValue, antes: m[1], depois: m[4], casas, fim: parseFloat(m[2].replace(/\./g, '') + (m[3] ? m[3].replace(',', '.') : '')) });
+  });
+  if (!alvos.length) return;
+  let acabou = false;
+  const fim = () => { if (acabou) return; acabou = true; alvos.forEach(a => { a.no.nodeValue = a.texto; }); };
+  const t0 = performance.now();
+  const passo = agora => {
+    if (acabou) return;
+    const p = Math.min(1, (agora - t0) / DURA), e = 1 - Math.pow(1 - p, 3);
+    if (p >= 1) return fim();
+    alvos.forEach(a => { a.no.nodeValue = a.antes + (a.fim * e).toLocaleString('pt-BR', { minimumFractionDigits: a.casas, maximumFractionDigits: a.casas }) + a.depois; });
+    requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+  setTimeout(fim, DURA + 200); // aba em segundo plano não anima: garante o valor certo
+  window.addEventListener('beforeprint', fim);
+})();

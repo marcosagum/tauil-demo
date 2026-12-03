@@ -70,6 +70,8 @@ function aplicarNoite() {
     situacao.className = 'chip ' + (noite.aprovado ? 'ok' : 'warn');
     situacao.textContent = noite.aprovado ? 'Fechamento aprovado' : 'Prévia · falta aprovar o fechamento';
   }
+  const doc = document.querySelector('[data-doc-situacao]');
+  if (doc) doc.textContent = noite.aprovado ? 'Fechamento aprovado' : 'Prévia, falta aprovar';
   depoisDoEvento();
   desenharPassos();
   desenharSino();
