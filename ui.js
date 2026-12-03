@@ -86,7 +86,7 @@ if (topo) {
   const sub = topo.dataset.sub || '';
   topo.innerHTML =
     '<div class="cabeca-txt"><h1 class="saudacao">' + topo.dataset.titulo + '</h1>' +
-    '<div class="saudacao-sub"><span class="chip live">AO VIVO</span><span class="chip demo">DADOS DE EXEMPLO</span>' + (sub ? '<span>' + sub + '</span>' : '') + '</div></div>' +
+    '<div class="saudacao-sub"><span class="chip live" data-chip-noite>AO VIVO</span><span class="chip demo">DADOS DE EXEMPLO</span>' + (sub ? '<span data-sub-noite>' + sub + '</span>' : '') + '</div></div>' +
     '<div class="cabeca-dir"><span data-fundo-troca></span><span class="sino-caixa" data-sino></span>' +
     '<button class="redondo" data-acao="nova-retirada" aria-label="Nova retirada" title="Nova retirada">' + icone('mais') + '</button>' +
     '<div class="pessoa"><div class="avatar">T</div><div><b>Tauil</b><span>Dono da operação</span></div></div>' +

@@ -31,19 +31,19 @@
         <div class="par-numeros">
           <div><div class="rotulo">Público</div><b class="num">6.200</b></div>
           <div><div class="rotulo">Por pessoa</div><b class="num">R$ 13,60</b></div>
+          <div><div class="rotulo">Ticket médio</div><b class="num">R$ 17,39</b></div>
         </div>
       </div>
       <div class="bloco">
         <div class="ven-topo"><span class="rotulo">Vendas por hora</span><div class="valor num"><span class="moeda">R$ </span>16.900</div></div>
-        <div class="linha-g" data-linha="4.1,7.8,11.2,14.6,16.9,13.4,9.8,6.5" data-rotulo="Vendas por hora, das 18h à 1h, com pico às 22h"></div>
+        <div class="linha-g" data-linha="4.1,7.8,11.2,14.6,16.9,13.4,9.8,6.5" data-anterior="3.9,7.4,10.6,13.2,15.1,12.9,9.2,5.77" data-rotulo="Vendas por hora, das 18h à 1h, com pico às 22h, contra o evento de 08/11"></div>
         <div class="linha-rotulos"><span>18h</span><span>20h</span><span>22h</span><span>0h</span><span>1h</span></div>
-        <div class="nota">Pico às 22h · reforçar o bar das 21h às 23h</div>
+        <div class="linha-legenda"><span><i class="lg-hoje"></i>Hoje</span><span><i class="lg-ant"></i>08/11</span></div>
+        <div class="nota" data-nota-pico>Pico às 22h · reforçar o bar das 21h às 23h</div>
       </div>
       <div class="bloco">
-        <div class="rotulo">Ticket médio</div>
-        <div class="valor lg num"><span class="moeda">R$ </span>17,39</div>
-        <div class="nota" style="margin-bottom:14px">4.850 vendas · cada barra é meia hora</div>
-        <div class="fios" data-fios="1.8,2.3,3.4,4.4,5.1,6.1,6.6,8.0,8.9,8.0,7.0,6.4,5.2,4.6,3.6,2.9" data-rotulo="Vendas a cada meia hora, das 18h à 1h30"></div>
+        <div class="rotulo" style="margin-bottom:14px">Vendas por ponto</div>
+        <div data-barras='[["Bar",52480,"próprio"],["Hambúrguer",18900,"parceiro"],["Espetinho",12940,"parceiro"]]'></div>
       </div>
       <a class="bloco comparar-bloco" href="relatorio.html" aria-label="Faturamento contra o último evento">
         <div class="rotulo">Contra o último evento</div>
@@ -54,42 +54,33 @@
   </section>
 
   <!-- 2. Dinheiro -->
-  <section class="setor" id="s-dinheiro">
+  <section class="setor largo" id="s-dinheiro">
     <header class="setor-cabeca">
       <span class="setor-ico"><i data-i="dinheiro"></i></span>
       <div><h2>Dinheiro</h2><p>Maquininhas, o que fica com você e o repasse</p></div>
       <a class="link-coral" href="parceiros.html"><i data-i="direita"></i>Parceiros</a>
     </header>
-    <div class="setor-grade sg-dinheiro">
-      <div class="bloco">
-        <div class="cartao-topo"><span class="marca-cartao">CAIXA 2</span><button class="sel" data-acao="breve">Bar <i data-i="seta"></i></button></div>
-        <div class="rotulo" style="margin-top:22px">Maquininha do Bar · número de série</div>
-        <div class="cartao-num num">***** 0412</div>
-        <div class="cartao-botoes"><a class="btn escuro sm" href="fechamento.html">Conferir</a><button class="btn cinza sm" data-acao="aviso" data-msg="Extrato da maquininha do Caixa 2 enviado para o seu WhatsApp.">Extrato</button></div>
-        <div class="cartao-rodape">
-          <div><div class="rotulo">Repasse aos parceiros</div><div class="valor num"><span class="moeda">R$ </span>25.472</div></div>
-          <div><div class="rotulo">Taxa do Caixa 2</div><div class="valor num" style="font-size:18px">R$ 316</div></div>
-        </div>
-      </div>
-      <div class="bloco">
-        <div class="aneis" data-aneis='[["84,3 mil","Vendido no evento"],["58,8 mil","Fica com você"],["52,5 mil","Vendas do Bar"],["51,5 mil","Bar, após taxas"]]'></div>
-        <p class="nota" style="text-align:center;margin-top:10px">Dos parceiros, só a comissão de 20% fica com você.</p>
-      </div>
+    <div class="dinheiro-topo">
+      <div><div class="rotulo">Fica com você</div><div class="valor lg num"><span class="moeda">R$ </span>58.848</div><div class="nota">70% do que foi vendido</div></div>
+      <div><div class="rotulo">Repasse aos parceiros</div><div class="valor num"><span class="moeda">R$ </span>25.472</div><div class="nota">30% do que foi vendido</div></div>
     </div>
-    <div class="sub-titulo" style="margin-top:22px">Maquininhas do Bar</div>
-    <div class="mini-row"><span><b>Caixa 1</b><br><span class="rotulo">R$ 18.200 recebidos</span></span><span class="chip ok">Conferida</span></div>
-    <div class="mini-row"><span><b>Caixa 2</b><br><span class="rotulo">R$ 17.590 recebidos · −R$ 50</span></span><span class="chip warn">Diferença explicada</span></div>
-    <div class="mini-row"><span><b>Caixa 3</b><br><span class="rotulo">R$ 16.640 recebidos</span></span><span class="chip ok">Conferida</span></div>
+    <div data-dividida='[["Vendas do Bar",52480,"tudo fica com você"],["Comissão dos parceiros",6368,"20% do que eles venderam"],["Repasse ao Hambúrguer",15120,"80% de R$ 18.900"],["Repasse ao Espetinho",10352,"80% de R$ 12.940"]]'></div>
+    <div class="sub-titulo" style="margin-top:26px">Maquininhas do Bar<a class="link-coral" href="fechamento.html"><i data-i="direita"></i>Conferir no fechamento</a></div>
+    <div class="maqs">
+      <div class="maq"><div class="maq-topo"><b>Caixa 1</b><span class="chip ok">Conferida</span></div><div class="rotulo">Série ***** 0398</div><div class="valor num"><span class="moeda">R$ </span>18.200</div><div class="nota">Taxa de R$ 327</div><button class="btn cinza sm" data-acao="aviso" data-msg="Extrato da maquininha do Caixa 1 enviado para o seu WhatsApp.">Extrato</button></div>
+      <div class="maq"><div class="maq-topo"><b>Caixa 2</b><span class="chip warn">−R$ 50 explicada</span></div><div class="rotulo">Série ***** 0412</div><div class="valor num"><span class="moeda">R$ </span>17.590</div><div class="nota">Taxa de R$ 316 · estorno de R$ 50</div><button class="btn cinza sm" data-acao="aviso" data-msg="Extrato da maquininha do Caixa 2 enviado para o seu WhatsApp.">Extrato</button></div>
+      <div class="maq"><div class="maq-topo"><b>Caixa 3</b><span class="chip ok">Conferida</span></div><div class="rotulo">Série ***** 0427</div><div class="valor num"><span class="moeda">R$ </span>16.640</div><div class="nota">Taxa de R$ 300</div><button class="btn cinza sm" data-acao="aviso" data-msg="Extrato da maquininha do Caixa 3 enviado para o seu WhatsApp.">Extrato</button></div>
+    </div>
   </section>
 
   <!-- 3. Controle -->
-  <section class="setor" id="s-controle">
+  <section class="setor largo" id="s-controle">
     <header class="setor-cabeca">
       <span class="setor-ico"><i data-i="retirada"></i></span>
       <div><h2>Controle</h2><p>Retirada da produção e equipe</p></div>
       <a class="link-coral" href="retirada.html"><i data-i="direita"></i>Retirada</a>
     </header>
-    <div class="setor-grade sg-controle">
+    <div class="setor-grade sg-3">
       <a class="bloco centro" href="retirada.html">
         <span class="rotulo">Retirada da produção</span>
         <div class="medidor" data-ret="medidor" data-rotulo="do limite"></div>
@@ -102,9 +93,11 @@
         <div class="pontos" style="margin-top:12px" data-total="18" data-cheios="17" data-colunas="9"></div>
         <div class="valor num" style="margin-top:16px;font-size:18px"><span class="moeda">R$ </span>3.200 <small>a pagar</small></div>
       </a>
+      <div class="bloco">
+        <div class="sub-titulo">Últimas retiradas</div>
+        <div class="mini-lista" data-ret="lista" data-modo="mini"></div>
+      </div>
     </div>
-    <div class="sub-titulo" style="margin-top:22px">Últimas retiradas</div>
-    <div class="mini-lista" data-ret="lista" data-modo="mini"></div>
   </section>
 
   <!-- 4. Fechar a noite -->
@@ -126,24 +119,17 @@
   <section class="setor largo" id="s-vendas">
     <header class="setor-cabeca">
       <span class="setor-ico"><i data-i="cardapio"></i></span>
-      <div><h2>O que vendeu</h2><p>Produtos e pontos de venda da noite</p></div>
+      <div><h2>O que vendeu</h2><p>Os cinco produtos que mais trouxeram dinheiro</p></div>
+      <a class="link-coral" href="cardapio.html"><i data-i="direita"></i>Cardápio completo</a>
     </header>
-    <div class="setor-grade sg-vendas">
-      <div class="bloco tabela"><table>
+    <div class="tabela"><table>
         <tr><th>Produto</th><th>Ponto</th><th class="r">Quantidade</th><th class="r">Total</th></tr>
         <tr><td class="pt-name">Cerveja lata</td><td>Bar</td><td class="r num">2.140</td><td class="r num">R$ 21.400</td></tr>
         <tr><td class="pt-name">Hambúrguer artesanal</td><td>Hambúrguer</td><td class="r num">540</td><td class="r num">R$ 17.280</td></tr>
         <tr><td class="pt-name">Drink da casa</td><td>Bar</td><td class="r num">610</td><td class="r num">R$ 15.250</td></tr>
         <tr><td class="pt-name">Espetinho de carne</td><td>Espetinho</td><td class="r num">860</td><td class="r num">R$ 10.320</td></tr>
         <tr><td class="pt-name">Água 500 ml</td><td>Bar</td><td class="r num">1.120</td><td class="r num">R$ 5.600</td></tr>
-      </table></div>
-      <div class="bloco">
-        <div class="sub-titulo">Por ponto de venda</div>
-        <div class="mini-row"><span><b>Bar</b><br><span class="rotulo">Próprio · 3 maquininhas</span></span><b class="num">R$ 52.480</b></div>
-        <div class="mini-row"><span><b>Hambúrguer</b><br><span class="rotulo">Parceiro · comissão de 20%</span></span><b class="num">R$ 18.900</b></div>
-        <div class="mini-row"><span><b>Espetinho</b><br><span class="rotulo">Parceiro · comissão de 20%</span></span><b class="num">R$ 12.940</b></div>
-      </div>
-    </div>
+    </table></div>
   </section>
 </div>
 </main>

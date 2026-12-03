@@ -1,6 +1,7 @@
 // Gráficos da demonstração, desenhados em SVG a partir de atributos data-* (sem bibliotecas).
 // medidor: disco escuro com arco coral | aneis: círculos um dentro do outro | pontos: grade de bolinhas
-// linha: linha com pontos | fios: barrinhas finas | comparar: dois marcadores numa grade | selo: flor coral.
+// linha: linha com pontos (e a do último evento, tracejada) | fios: barrinhas finas | comparar: dois marcadores numa grade
+// selo: flor coral | dividida: uma barra repartida em fatias com legenda | barrasH: barras deitadas, uma por linha.
 
 function medidor(el, pct) {
   const r = 52, volta = 2 * Math.PI * r;
@@ -45,10 +46,12 @@ function linha(el) {
   const v = el.dataset.linha.split(',').map(Number);
   const dicas = el.dataset.dicas ? el.dataset.dicas.split('|') : null;
   const W = 300, H = 110, m = 8;
+  const ant = el.dataset.anterior ? el.dataset.anterior.split(',').map(Number) : null;
   const max = Math.max(...v), min = Math.min(...v);
+  const teto = Math.max(max, ...(ant || [])), piso = Math.min(min, ...(ant || []));
   const x = i => m + i * (W - 2 * m) / (v.length - 1);
-  const y = n => m + (1 - (n - min) / (max - min || 1)) * (H - 2 * m);
-  let s = '<polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '" class="l-traco"/>';
+  const y = n => m + (1 - (n - piso) / (teto - piso || 1)) * (H - 2 * m);
+  let s = (ant ? '<polyline points="' + ant.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '" class="l-anterior"/>' : '') + '<polyline points="' + v.map((n, i) => x(i).toFixed(1) + ',' + y(n).toFixed(1)).join(' ') + '" class="l-traco"/>';
   v.forEach((n, i) => {
     const cls = n === max ? 'l-pico' : n === min ? 'l-min' : 'l-ponto';
     const dica = '<title>' + (dicas ? dicas[i] : ((18 + i) % 24) + 'h · R$ ' + Math.round(n * 1000).toLocaleString('pt-BR')) + '</title>';
@@ -97,6 +100,36 @@ function selo(el) {
   el.innerHTML = '<svg viewBox="0 0 80 80" width="66" height="66" aria-hidden="true">' + s + '</svg>';
 }
 
+const reais = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+
+function dividida(el) {
+  // data-dividida='[["Bar",52480,"vendas próprias"], ...]' → fatias na ordem dada
+  const dados = JSON.parse(el.dataset.dividida);
+  const total = dados.reduce((t, d) => t + d[1], 0);
+  const pct = d => d[1] / total * 100;
+  el.classList.add('dividida');
+  el.innerHTML =
+    '<div class="div-barra" role="img" aria-label="' + dados.map(d => d[0] + ': ' + reais(d[1])).join('; ') + '">' +
+    dados.map((d, i) => '<span class="div-seg d' + i + '" style="width:' + pct(d).toFixed(2) + '%" title="' + d[0] + ' · ' + reais(d[1]) + '"></span>').join('') + '</div>' +
+    '<div class="div-leg">' + dados.map((d, i) =>
+      '<div><span class="div-pt d' + i + '"></span><span><b>' + d[0] + '</b>' + (d[2] ? '<small>' + d[2] + '</small>' : '') + '</span>' +
+      '<span class="num">' + reais(d[1]) + '<small>' + Math.round(pct(d)) + '%</small></span></div>').join('') + '</div>';
+}
+
+function barrasH(el) {
+  // data-barras='[["Bar",52480,"Próprio"], ...]' → a maior barra ocupa a largura toda
+  const dados = JSON.parse(el.dataset.barras);
+  const max = Math.max(...dados.map(d => d[1])), total = dados.reduce((t, d) => t + d[1], 0);
+  el.classList.add('barras-h');
+  el.innerHTML = dados.map((d, i) =>
+    '<div class="barra-h"><div class="barra-h-topo"><span><b>' + d[0] + '</b>' + (d[2] ? '<small>' + d[2] + '</small>' : '') + '</span>' +
+    '<span class="num">' + reais(d[1]) + '</span></div>' +
+    '<div class="bar-track"><div class="bar-fill' + (i ? ' leve' : '') + '" style="width:' + (d[1] / max * 100).toFixed(1) + '%"></div></div>' +
+    '<small>' + Math.round(d[1] / total * 100) + '% das vendas</small></div>').join('');
+}
+
+document.querySelectorAll('[data-dividida]').forEach(dividida);
+document.querySelectorAll('[data-barras]').forEach(barrasH);
 document.querySelectorAll('[data-medidor]').forEach(el => medidor(el, +el.dataset.medidor));
 document.querySelectorAll('[data-aneis]').forEach(aneis);
 document.querySelectorAll('[data-total][data-cheios]').forEach(pontos);

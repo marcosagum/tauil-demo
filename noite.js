@@ -70,8 +70,42 @@ function aplicarNoite() {
     situacao.className = 'chip ' + (noite.aprovado ? 'ok' : 'warn');
     situacao.textContent = noite.aprovado ? 'Fechamento aprovado' : 'Prévia · falta aprovar o fechamento';
   }
+  depoisDoEvento();
   desenharPassos();
   desenharSino();
+}
+
+// Depois de aprovado, o sistema deixa de falar "ao vivo" e o painel abre com o resumo da noite.
+function depoisDoEvento() {
+  const chip = document.querySelector('[data-chip-noite]');
+  if (chip) {
+    chip.className = 'chip ' + (noite.aprovado ? 'ok' : 'live');
+    chip.textContent = noite.aprovado ? 'NOITE FECHADA' : 'AO VIVO';
+  }
+  const ev = document.querySelector('[data-situacao-evento]');
+  if (ev) { ev.className = 'chip ' + (noite.aprovado ? 'ok' : 'live'); ev.textContent = noite.aprovado ? 'Fechado' : 'Ao vivo'; }
+  const lado = document.getElementById('side');
+  if (!lado || lado.dataset.on !== 'painel') return;
+  const sub = document.querySelector('[data-sub-noite]');
+  if (sub) sub.textContent = noite.aprovado ? 'fechamento aprovado · relatório pronto' : 'atualizado há 1 minuto';
+  const pico = document.querySelector('[data-nota-pico]');
+  if (pico) pico.textContent = noite.aprovado ? 'Pico às 22h · no próximo evento, reforçar o bar das 21h às 23h' : 'Pico às 22h · reforçar o bar das 21h às 23h';
+  let faixa = document.querySelector('.fechada');
+  if (!noite.aprovado) { if (faixa) faixa.remove(); return; }
+  if (faixa) return;
+  const onde = document.querySelector('.atalhos') || document.querySelector('.setores');
+  if (!onde) return;
+  faixa = document.createElement('section');
+  faixa.className = 'fechada';
+  faixa.setAttribute('aria-label', 'Resumo da noite fechada');
+  faixa.innerHTML =
+    '<div class="fechada-txt"><span class="chip ok">' + icone('check') + '</span><div><h2>Noite fechada</h2><p>Maquininhas conferidas, extratos enviados, equipe paga e fechamento aprovado.</p></div></div>' +
+    '<div class="fechada-nums">' +
+    [['Faturamento', '84.320'], ['Ficou com você', '58.848'], ['Repasse aos parceiros', '25.472'], ['Equipe paga', '3.200']].map(n =>
+      '<div><div class="rotulo">' + n[0] + '</div><b class="num"><span class="moeda">R$ </span>' + n[1] + '</b></div>').join('') + '</div>' +
+    '<div class="fechada-botoes"><a class="btn coral" href="relatorio.html">' + icone('relatorios') + 'Abrir o relatório</a>' +
+    '<a class="btn" href="eventos.html">' + icone('eventos') + 'Preparar o próximo evento</a></div>';
+  onde.before(faixa);
 }
 
 // A faixa dos passos entra sozinha nas telas de depois do evento.
